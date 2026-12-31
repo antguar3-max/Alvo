@@ -59,7 +59,7 @@ export function BackupSection() {
         <Button
           onClick={() =>
             download(
-              `fitapp-backup-${toDateKey(new Date())}.json`,
+              `alvo-backup-${toDateKey(new Date())}.json`,
               serializeBackup(store.getState().docs),
             )
           }

@@ -17,7 +17,7 @@ npm run build    # writes dist/, which any static host can serve over HTTPS
 
 ## Hosting
 
-Every push to `main` runs the checks and publishes to GitHub Pages at https://antguar3-max.github.io/fitapp/. This needs **Settings → Pages → Source** set to **GitHub Actions** once.
+Every push to `main` runs the checks and publishes to GitHub Pages at https://antguar3-max.github.io/Alvo/. This needs **Settings → Pages → Source** set to **GitHub Actions** once.
 
 ## Your data
 

@@ -1,6 +1,6 @@
 # Alvo
 
-AG's personal health and fitness app. The repository is still `fitapp`. AG picked the name. AG chose the icon, a split A in steel and red. It is only the app icon: ask before putting a logo inside the app. One user, phone first. React, TypeScript and Vite. Firebase holds accounts and synced data.
+AG's personal health and fitness app. AG picked the name. AG chose the icon, a split A in steel and red. It is only the app icon: ask before putting a logo inside the app. One user, phone first. React, TypeScript and Vite. Firebase holds accounts and synced data.
 
 Run `npm run check` before committing. It runs formatting, lint, tests and the build, the same as CI. Pushing to `main` publishes to GitHub Pages.
 
