@@ -21,6 +21,7 @@ export const paths = {
   session: (id: string) => `/history/${id}`,
   streak: '/streak',
   profile: '/profile',
+  signIn: '/sign-in',
   coach: '/coach',
   coachQuestions: '/coach/questions',
   soon: (slot: number) => `/soon/${slot}`,

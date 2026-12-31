@@ -20,7 +20,8 @@ const isListOf = (value: unknown, check: (item: Fields) => boolean) =>
 const isExercise = (e: Fields) =>
   isText(e.id) && isText(e.n) && isKind(e.k) && isText(e.reps) && isText(e.weight);
 
-function isDoc(id: string, doc: unknown): boolean {
+/** Whether this is a complete document of a kind the app knows. */
+export function isDoc(id: string, doc: unknown): boolean {
   if (!isObject(doc)) return false;
   switch (doc.k) {
     case 'plan':

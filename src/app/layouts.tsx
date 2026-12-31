@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { useStore } from '@/data/store';
+import { SyncNotice } from '@/features/account/SyncNotice';
 import { TabBar } from './TabBar';
 import { TopBar } from './TopBar';
 
@@ -20,6 +21,7 @@ export function RootLayout() {
           This browser is blocking saves. Your changes will be lost when you close the page.
         </p>
       )}
+      <SyncNotice />
       <Outlet />
     </main>
   );

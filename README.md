@@ -2,7 +2,7 @@
 
 A phone-first gym tracker: plan a weekly split, log workouts one exercise at a time against last time's numbers, and keep a streak. A coach turns a short questionnaire into calorie, protein and training targets, with the research behind each tip. It installs to the home screen and works offline.
 
-Built with React, TypeScript and Vite. There is no server: everything is saved in the browser.
+Built with React, TypeScript and Vite. Accounts and syncing use Firebase.
 
 ## Run it
 
@@ -21,7 +21,7 @@ Every push to `main` runs the checks and publishes to GitHub Pages at https://an
 
 ## Your data
 
-Data stays in the browser it was entered in. **Profile → Backup** exports it to a file and imports it on another device.
+Data is saved in the browser. Signing in also keeps a copy in Firebase and syncs it between devices. `firestore.rules` limits each account to its own data: paste it into **Firestore → Rules** in the Firebase console. **Profile → Backup** exports a copy to a file.
 
 This repository is public, so don't commit backups. `.gitignore` covers the usual file names.
 

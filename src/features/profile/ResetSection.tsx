@@ -3,6 +3,7 @@ import { paths } from '@/app/paths';
 import { Button } from '@/components/Button';
 import { useConfirm } from '@/components/confirm';
 import { store, useDocs } from '@/data/store';
+import { useSync } from '@/data/sync';
 import { pluralize } from '@/domain/format';
 import { allSessions } from '@/domain/sessions';
 import { restTimer } from '@/features/workout/restTimer';
@@ -10,13 +11,14 @@ import { restTimer } from '@/features/workout/restTimer';
 /** For testing only. Remove this section when the app is finished. */
 export function ResetSection() {
   const sessions = allSessions(useDocs());
+  const signedIn = useSync().phase !== 'out';
   const confirm = useConfirm();
   const navigate = useNavigate();
 
   async function reset() {
     const agreed = await confirm({
       title: 'Reset logged workouts?',
-      body: `This deletes ${pluralize(sessions.length, 'workout')}, plus your streak, muscle map and last-time numbers. It can't be undone.`,
+      body: `This deletes ${pluralize(sessions.length, 'workout')}, plus your streak, muscle map and last-time numbers${signedIn ? ', on all your devices' : ''}. It can't be undone.`,
       confirmLabel: 'Reset',
     });
     if (!agreed) return;

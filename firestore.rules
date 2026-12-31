@@ -1,0 +1,16 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each account can only reach its own data. Everything else is refused.
+    match /users/{uid}/docs/{id} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['body', 'at', 'saved'])
+        && request.resource.data.at is number
+        && request.resource.data.saved == request.time
+        && (request.resource.data.body == null || request.resource.data.body is string);
+    }
+  }
+}

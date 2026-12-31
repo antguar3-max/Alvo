@@ -1,9 +1,6 @@
 import type { Docs } from '@/domain/types';
 
-/**
- * Where documents live. The rest of the app only sees this interface, so syncing to a
- * server later means writing another implementation, not changing screens.
- */
+/** Where documents live on this device. `sync.ts` copies them to the account. */
 export interface DocStorage {
   /** null when nothing has been saved yet. */
   load(): Docs | null;

@@ -2,6 +2,7 @@ import { useRef, useState, type ChangeEvent } from 'react';
 import { Button } from '@/components/Button';
 import { useConfirm } from '@/components/confirm';
 import { store } from '@/data/store';
+import { useSync } from '@/data/sync';
 import { parseBackup, serializeBackup } from '@/domain/backup';
 import { toDateKey } from '@/domain/dates';
 import type { Docs } from '@/domain/types';
@@ -17,6 +18,7 @@ function download(name: string, text: string) {
 
 export function BackupSection() {
   const confirm = useConfirm();
+  const signedIn = useSync().phase !== 'out';
   const fileInput = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
 
@@ -49,8 +51,9 @@ export function BackupSection() {
     <section className="card">
       <h2>Backup</h2>
       <p className="muted section-note">
-        Everything is saved in this browser only. Export a copy to keep it safe or move it to
-        another device.
+        {signedIn
+          ? 'Your account has a copy of everything. Export one of your own if you like.'
+          : 'Everything is saved in this browser only. Sign in, or export a copy to keep it safe.'}
       </p>
       <div className="row">
         <Button

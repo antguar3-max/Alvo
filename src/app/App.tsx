@@ -1,6 +1,7 @@
 import { createHashRouter, Navigate, type RouteObject } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { ConfirmProvider } from '@/components/ConfirmProvider';
+import { SignInPage } from '@/features/account/SignInPage';
 import { CoachPage } from '@/features/coach/CoachPage';
 import { QuestionnairePage } from '@/features/coach/QuestionnairePage';
 import { HistoryPage } from '@/features/history/HistoryPage';
@@ -50,6 +51,7 @@ export const routes: RouteObject[] = [
           { path: 'new', element: <NewExercisePage /> },
         ],
       },
+      { path: '/sign-in', element: <SignInPage /> },
       { path: '/coach/questions', element: <QuestionnairePage /> },
       { path: '/workout/:id/:step', element: <WorkoutPage /> },
       { path: '*', element: <Navigate to={paths.home} replace /> },
@@ -58,7 +60,7 @@ export const routes: RouteObject[] = [
 ];
 
 // Hash addresses work on any static host without server rewrite rules.
-const router = createHashRouter(routes);
+export const router = createHashRouter(routes);
 
 export function App() {
   return (

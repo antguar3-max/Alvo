@@ -8,7 +8,12 @@ import './components/components.css';
 import './app/app.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { App } from './app/App';
+import { App, router } from './app/App';
+import { paths } from './app/paths';
+import { shouldOfferSignIn, startSync } from './data/sync';
+
+startSync();
+if (shouldOfferSignIn()) void router.navigate(paths.signIn, { replace: true });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

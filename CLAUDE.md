@@ -1,6 +1,6 @@
 # Alvo
 
-AG's personal health and fitness app. The repository is still `fitapp`. AG picked the name. Ask before adding a logo. One user, phone first. React, TypeScript and Vite, no server.
+AG's personal health and fitness app. The repository is still `fitapp`. AG picked the name. Ask before adding a logo. One user, phone first. React, TypeScript and Vite. Firebase holds accounts and synced data.
 
 Run `npm run check` before committing. It runs formatting, lint, tests and the build, the same as CI. Pushing to `main` publishes to GitHub Pages.
 
@@ -40,8 +40,19 @@ All state is `docs`, an `{id: document}` map typed in `src/domain/types.ts`. Rea
 
 - It is saved in `localStorage` under `tw`, in the same shape as the original app. Changing a shape or an exercise id needs a migration, or saved history breaks.
 - A new kind of document also needs a check in `backup.ts`, or backups containing it won't import.
-- `DocStorage` in `storage.ts` is the place to plug in a synced backend.
 - **The repository is public.** Never commit names, body stats or workout logs, including in `seed.ts` and tests.
+
+## Accounts and sync
+
+The device is saved first, and the account is a copy. The app must keep working signed out and offline.
+
+- `domain/sync.ts` has the merge rules, `data/syncEngine.ts` runs them, `data/firebase.ts` talks to Firebase and loads only when an account is used.
+- Each document is stored at `users/<uid>/docs/<id>`. The latest edit wins, one whole document at a time.
+- `store.put` marks a change to send. `store.receive` is for changes from the account.
+- Signing out clears the device, but only after everything is sent.
+- `firestore.rules` is not deployed automatically. AG pastes it into the Firebase console, so tell AG when it changes.
+- The Firebase config is public by design. Never commit a service account key.
+- Test against the Firebase emulator (build with `VITE_FIREBASE_EMULATOR=1`), never the real project.
 
 ## Coach
 

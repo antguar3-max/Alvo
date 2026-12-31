@@ -5,6 +5,7 @@ import { Icon } from '@/components/Icon';
 import { store, useDocs } from '@/data/store';
 import { getProfile, GOALS, initials } from '@/domain/profile';
 import type { ProfileDoc } from '@/domain/types';
+import { AccountSection } from '@/features/account/AccountSection';
 import { AllTimeStats } from './AllTimeStats';
 import { BackupSection } from './BackupSection';
 import './profile.css';
@@ -95,6 +96,7 @@ export function ProfilePage() {
         />
       </section>
 
+      <AccountSection />
       <AllTimeStats />
       <BackupSection />
       <ResetSection />
