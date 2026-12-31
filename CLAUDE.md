@@ -2,7 +2,7 @@
 
 AG's personal workout app. One user, phone first. React, TypeScript and Vite, no server.
 
-Run `npm run check` before committing. It runs formatting, lint, tests and the build, the same as CI.
+Run `npm run check` before committing. It runs formatting, lint, tests and the build, the same as CI. Pushing to `main` publishes to GitHub Pages.
 
 ## Layout
 
@@ -61,4 +61,4 @@ All state is `docs`, an `{id: document}` map typed in `src/domain/types.ts`. Rea
 - Three hammer tabs are placeholders. Progress (strength charts, PRs, body weight) is the suggested next one; AG has not confirmed it.
 - Ideas suggested, not chosen: beat-it alerts, weight suggestions, exercise swap, per-exercise notes, warm-up sets, finish summary, copy a day, favorites, helper muscles on the map.
 - The reset button on Profile (`ResetSection.tsx`) is for testing only. AG wants it removed when the app is finished.
-- Not hosted anywhere yet, and not tested on a real phone.
+- Not tested on a real phone.

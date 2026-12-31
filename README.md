@@ -15,6 +15,10 @@ npm run check    # formatting, lint, tests and build: everything CI runs
 npm run build    # writes dist/, which any static host can serve over HTTPS
 ```
 
+## Hosting
+
+Every push to `main` runs the checks and publishes to GitHub Pages at https://antguar3-max.github.io/fitapp/. This needs **Settings → Pages → Source** set to **GitHub Actions** once.
+
 ## Your data
 
 Data stays in the browser it was entered in. **Profile → Backup** exports it to a file and imports it on another device.
