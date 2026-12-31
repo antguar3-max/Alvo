@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Personal exports. This repository is public.
+*my-data*.json
+fitapp-backup*.json

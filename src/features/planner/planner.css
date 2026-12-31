@@ -1,0 +1,69 @@
+.planned-list {
+  margin-top: 24px;
+}
+
+.planned-actions {
+  display: flex;
+}
+
+.target-fields {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.category-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 2px;
+  scrollbar-width: none;
+}
+
+.exercise-list {
+  background: var(--matte);
+  box-shadow: var(--edge);
+  border-radius: 16px;
+  padding: 4px 16px;
+}
+
+.exercise-list > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font-weight: 500;
+  text-align: left;
+}
+
+.exercise-list > :first-child {
+  border: 0;
+}
+
+.exercise-state {
+  color: var(--muted);
+}
+
+[aria-pressed='true'] > .exercise-state {
+  color: var(--hot);
+}
+
+.no-match,
+.create-own {
+  padding: 16px 0;
+}
+
+.create-own {
+  margin-bottom: 12px;
+}
+
+.new-exercise {
+  display: grid;
+  gap: 16px;
+}

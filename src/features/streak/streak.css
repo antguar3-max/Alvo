@@ -1,0 +1,132 @@
+.streak-total {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.streak-total b {
+  font: 600 76px/1 var(--font-display);
+}
+
+.streak-total svg {
+  color: var(--muted);
+}
+
+.streak-total.lit svg {
+  color: var(--hot);
+  fill: var(--red);
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px 0;
+  justify-items: center;
+  margin-top: 10px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.calendar > * {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  max-width: 100%;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.calendar .cal-head {
+  height: 24px;
+  font-size: 14px;
+}
+
+.calendar .cal-today {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--ink);
+}
+
+.calendar .cal-trained,
+.calendar-key .cal-trained {
+  background: var(--metal);
+  color: #fff;
+  font-weight: 600;
+}
+
+.calendar .cal-missed,
+.calendar-key .cal-missed {
+  border: 2px dashed #a8434a;
+}
+
+.calendar .cal-planned,
+.calendar-key .cal-planned {
+  border: 2px solid #6d7279;
+}
+
+.calendar-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.calendar-key i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 7px;
+  border-radius: 50%;
+  vertical-align: -2px;
+}
+
+.weekly-bars {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  height: 190px;
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.weekly-bars > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.weekly-bars b {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.weekly-bars i {
+  display: block;
+  min-height: 3px;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--metal);
+}
+
+.weekly-bars .empty b {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.weekly-bars .empty i {
+  background: var(--line);
+}
+
+.weekly-bars .this-week span {
+  font-weight: 600;
+  color: var(--ink);
+}

@@ -1,0 +1,12 @@
+.history-name {
+  font: 600 20px/1.1 var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+.this-workout {
+  margin-top: 6px;
+}
+
+.set-line {
+  display: block;
+}

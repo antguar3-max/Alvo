@@ -1,0 +1,65 @@
+import { createHashRouter, Navigate, type RouteObject } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+import { ConfirmProvider } from '@/components/ConfirmProvider';
+import { HistoryPage } from '@/features/history/HistoryPage';
+import { SessionPage } from '@/features/history/SessionPage';
+import { HomePage } from '@/features/home/HomePage';
+import { EditDayPage } from '@/features/planner/EditDayPage';
+import { ExerciseListPage } from '@/features/planner/ExerciseListPage';
+import { NewExercisePage } from '@/features/planner/NewExercisePage';
+import { PickerLayout } from '@/features/planner/PickerLayout';
+import { ProfilePage } from '@/features/profile/ProfilePage';
+import { SoonPage } from '@/features/soon/SoonPage';
+import { StreakPage } from '@/features/streak/StreakPage';
+import { WeekPage } from '@/features/week/WeekPage';
+import { WorkoutPage } from '@/features/workout/WorkoutPage';
+import { RootLayout, TabLayout } from './layouts';
+import { paths } from './paths';
+
+export const routes: RouteObject[] = [
+  {
+    element: <RootLayout />,
+    children: [
+      {
+        element: <TabLayout topBar />,
+        children: [
+          { path: '/', element: <HomePage /> },
+          { path: '/week', element: <WeekPage /> },
+          { path: '/soon/:slot', element: <SoonPage /> },
+        ],
+      },
+      {
+        element: <TabLayout />,
+        children: [
+          { path: '/history', element: <HistoryPage /> },
+          { path: '/history/:id', element: <SessionPage /> },
+          { path: '/streak', element: <StreakPage /> },
+          { path: '/profile', element: <ProfilePage /> },
+        ],
+      },
+      // Full-screen tasks: no tabs, so a stray thumb can't leave them.
+      { path: '/week/:day/edit', element: <EditDayPage /> },
+      {
+        path: '/week/:day/exercises',
+        element: <PickerLayout />,
+        children: [
+          { index: true, element: <ExerciseListPage /> },
+          { path: 'new', element: <NewExercisePage /> },
+        ],
+      },
+      { path: '/workout/:id/:step', element: <WorkoutPage /> },
+      { path: '*', element: <Navigate to={paths.home} replace /> },
+    ],
+  },
+];
+
+// Hash addresses work on any static host without server rewrite rules.
+const router = createHashRouter(routes);
+
+export function App() {
+  return (
+    <ConfirmProvider>
+      <RouterProvider router={router} />
+    </ConfirmProvider>
+  );
+}

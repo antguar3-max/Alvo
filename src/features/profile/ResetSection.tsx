@@ -1,0 +1,39 @@
+import { useNavigate } from 'react-router';
+import { paths } from '@/app/paths';
+import { Button } from '@/components/Button';
+import { useConfirm } from '@/components/confirm';
+import { store, useDocs } from '@/data/store';
+import { pluralize } from '@/domain/format';
+import { allSessions } from '@/domain/sessions';
+import { restTimer } from '@/features/workout/restTimer';
+
+/** For testing only. Remove this section when the app is finished. */
+export function ResetSection() {
+  const sessions = allSessions(useDocs());
+  const confirm = useConfirm();
+  const navigate = useNavigate();
+
+  async function reset() {
+    const agreed = await confirm({
+      title: 'Reset logged workouts?',
+      body: `This deletes ${pluralize(sessions.length, 'workout')}, plus your streak, muscle map and last-time numbers. It can't be undone.`,
+      confirmLabel: 'Reset',
+    });
+    if (!agreed) return;
+    restTimer.stop();
+    store.putAll(Object.fromEntries(sessions.map((s) => [s.id, null])));
+    void navigate(paths.home);
+  }
+
+  return (
+    <section className="card">
+      <h2>Testing</h2>
+      <p className="muted section-note">
+        Clears every workout you've logged. Your weekly plan, exercises and profile stay.
+      </p>
+      <Button disabled={!sessions.length} onClick={reset}>
+        Reset logged workouts
+      </Button>
+    </section>
+  );
+}

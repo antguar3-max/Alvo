@@ -1,0 +1,64 @@
+# fitapp
+
+AG's personal workout app. One user, phone first. React, TypeScript and Vite, no server.
+
+Run `npm run check` before committing. It runs formatting, lint, tests and the build, the same as CI.
+
+## Layout
+
+| Folder                 | What goes there                                                                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/domain/`          | The rules, as plain functions: plans, sessions, streak, muscles, exercise database, form tips. No React, storage or screens (lint enforces it). Pass in `docs` and `now`. |
+| `src/data/`            | The store and where it saves.                                                                                                                                             |
+| `src/features/<name>/` | One folder per feature: its pages, parts and CSS.                                                                                                                         |
+| `src/components/`      | Parts shared by several features.                                                                                                                                         |
+| `src/app/`             | Routes (`App.tsx`), addresses (`paths.ts`), bottom tabs (`TabBar.tsx`), page frames.                                                                                      |
+| `legacy/`              | The original claude.ai artifact, unchanged. Reference only.                                                                                                               |
+
+## Adding a feature
+
+1. Put the logic in `src/domain/` with tests.
+2. Make `src/features/<name>/` with a page and its CSS.
+3. Add its address to `paths.ts` and its route to `App.tsx`. Routes inside `TabLayout` show the bottom tabs.
+4. To give it a tab, replace a "Soon" entry in `TabBar.tsx`.
+
+To add a built-in exercise, add a row to `catalog.ts`, and a tip to `tips.ts` if no pattern fits. The first matching tip wins.
+
+## Data
+
+All state is `docs`, an `{id: document}` map typed in `src/domain/types.ts`. Read it with `useDocs()` and write only through `store.put` or `store.putAll`. Never change a document in place.
+
+| Id                   | Contents                                                                                       |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| `plan-0` to `plan-6` | A day's plan. **0 is Monday, 6 is Sunday**, though screens list Sunday first                   |
+| `s-<timestamp>`      | A workout. `end` is null while in progress. Sets are `{w, r}` plus `d` (ticked) until finished |
+| `x-<timestamp>`      | A custom exercise                                                                              |
+| `profile`            | Name, weight, height, goals, goal weight                                                       |
+| `settings`           | Rest timer length per exercise                                                                 |
+
+- It is saved in `localStorage` under `tw`, in the same shape as the original app. Changing a shape or an exercise id needs a migration, or saved history breaks.
+- A new kind of document also needs a check in `backup.ts`, or backups containing it won't import.
+- `DocStorage` in `storage.ts` is the place to plug in a synced backend.
+- **The repository is public.** Never commit names, body stats or workout logs, including in `seed.ts` and tests.
+
+## Rules AG has set
+
+- Dark look: matte black, metallic red accent, brushed steel buttons, very subtle background texture. No blue accent, no weight plate art, no diamond plate.
+- No target weight when planning. Weight is entered during the workout, and last time's numbers are shown.
+- Workouts show one exercise at a time on their own page, without the bottom tabs.
+- Week view uses day letters, no dates. No suggested splits.
+- Home is the middle tab and opens first. Streak and Profile are separate pages.
+- AG trains 2 sets per exercise, to failure.
+
+## Behavior to keep
+
+- Rest days don't break the streak. A missed planned day does, unless made up by Saturday.
+- Muscle map counts sets since Sunday: 1 to 5 dark red, 6 to 11 red, 12 or more bright red.
+- On assisted dips and pull-ups the logged weight is help, so lower is better. Any PR logic must flip for these.
+
+## Not done yet
+
+- Three hammer tabs are placeholders. Progress (strength charts, PRs, body weight) is the suggested next one; AG has not confirmed it.
+- Ideas suggested, not chosen: beat-it alerts, weight suggestions, exercise swap, per-exercise notes, warm-up sets, finish summary, copy a day, favorites, helper muscles on the map.
+- The reset button on Profile (`ResetSection.tsx`) is for testing only. AG wants it removed when the app is finished.
+- Not hosted anywhere yet, and not tested on a real phone.
