@@ -14,8 +14,8 @@ export default defineConfig({
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
       manifest: {
-        name: 'Training week',
-        short_name: 'Training',
+        name: 'Alvo',
+        short_name: 'Alvo',
         description:
           'Plan a weekly split, log workouts one exercise at a time, and keep your streak.',
         display: 'standalone',

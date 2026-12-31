@@ -1,4 +1,4 @@
-# fitapp
+# Alvo
 
 A phone-first gym tracker: plan a weekly split, log workouts one exercise at a time against last time's numbers, and keep a streak. A coach turns a short questionnaire into calorie, protein and training targets, with the research behind each tip. It installs to the home screen and works offline.
 

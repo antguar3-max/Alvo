@@ -1,6 +1,6 @@
-# fitapp
+# Alvo
 
-AG's personal workout app. One user, phone first. React, TypeScript and Vite, no server.
+AG's personal health and fitness app. The name is a working title, and the repository is still `fitapp`. One user, phone first. React, TypeScript and Vite, no server.
 
 Run `npm run check` before committing. It runs formatting, lint, tests and the build, the same as CI. Pushing to `main` publishes to GitHub Pages.
 
