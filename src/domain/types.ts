@@ -100,8 +100,51 @@ export interface SettingsDoc {
   rest?: Record<string, number>;
 }
 
-/** Every saved document, by id: `plan-0`…`plan-6`, `s-<ms>`, `x-<ms>`, `profile`, `settings`. */
-export type Doc = PlanDoc | SessionDoc | CustomExerciseDoc | ProfileDoc | SettingsDoc;
+export type CoachGoal = 'lose' | 'build' | 'recomp' | 'strength' | 'health';
+export type Experience = 'new' | 'some' | 'advanced';
+export type DailyActivity = 'sitting' | 'mixed' | 'standing' | 'labor';
+export type SoreArea = 'shoulders' | 'elbows' | 'back' | 'knees';
+
+/** Answers to the coach questionnaire. Weight, height and goal weight live in the profile. */
+export interface CoachDoc {
+  k: 'coach';
+  goal: CoachGoal;
+  sex: 'm' | 'f';
+  age: number;
+  experience: Experience;
+  /** Days a week available to train. */
+  days: number;
+  activity: DailyActivity;
+  /** Minutes of cardio a week. */
+  cardio: number;
+  /** Hours a night. */
+  sleep: number;
+  /** Meals a day with a solid serving of protein. */
+  proteinMeals: number;
+  /** Muscles to bring up. */
+  focus: Category[];
+  sore: SoreArea[];
+  creatine: boolean;
+  /** A health answer that means a doctor should set the numbers. Which one is not stored. */
+  caution: boolean;
+  /** Weigh-ins before this date were made under other targets, so they don't count. */
+  since: string;
+  /** Calories added to the formula's estimate after checking it against the scale. */
+  adjust: number;
+}
+
+export interface WeighInsDoc {
+  k: 'weigh';
+  /** Pounds by date key. */
+  log: Record<string, number>;
+}
+
+/**
+ * Every saved document, by id: `plan-0`…`plan-6`, `s-<ms>`, `x-<ms>`, `profile`, `settings`,
+ * `coach`, `weigh-ins`.
+ */
+export type Doc =
+  PlanDoc | SessionDoc | CustomExerciseDoc | ProfileDoc | SettingsDoc | CoachDoc | WeighInsDoc;
 export type Docs = Record<string, Doc>;
 
 export type Session = SessionDoc & { id: string };

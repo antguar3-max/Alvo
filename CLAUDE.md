@@ -35,11 +35,22 @@ All state is `docs`, an `{id: document}` map typed in `src/domain/types.ts`. Rea
 | `x-<timestamp>`      | A custom exercise                                                                              |
 | `profile`            | Name, weight, height, goals, goal weight                                                       |
 | `settings`           | Rest timer length per exercise                                                                 |
+| `coach`              | Coach questionnaire answers and the calorie correction                                         |
+| `weigh-ins`          | Body weight by date                                                                            |
 
 - It is saved in `localStorage` under `tw`, in the same shape as the original app. Changing a shape or an exercise id needs a migration, or saved history breaks.
 - A new kind of document also needs a check in `backup.ts`, or backups containing it won't import.
 - `DocStorage` in `storage.ts` is the place to plug in a synced backend.
 - **The repository is public.** Never commit names, body stats or workout logs, including in `seed.ts` and tests.
+
+## Coach
+
+`src/domain/coach/` turns the questionnaire into calories, protein, weekly sets per muscle and ranked advice.
+
+- Every claim links to an entry in `research.ts` or is marked as the coach's judgment. Only add a number you have seen in the source.
+- It works from AG's own plan. It suggests exercises, never a split.
+- Safety limits have tests, so keep them: no food numbers under 18 or after a yes to the health question, no cut below BMI 20, no deficit over 500 calories, and a calorie floor.
+- The scale corrects the formula: `weighIns.ts` compares the trend with the plan and offers small calorie changes.
 
 ## Rules AG has set
 
@@ -58,7 +69,7 @@ All state is `docs`, an `{id: document}` map typed in `src/domain/types.ts`. Rea
 
 ## Not done yet
 
-- Three hammer tabs are placeholders. Progress (strength charts, PRs, body weight) is the suggested next one; AG has not confirmed it.
+- Two hammer tabs are placeholders. Progress (strength charts, PRs, body weight) is the suggested next one; AG has not confirmed it.
 - Ideas suggested, not chosen: beat-it alerts, weight suggestions, exercise swap, per-exercise notes, warm-up sets, finish summary, copy a day, favorites, helper muscles on the map.
 - The reset button on Profile (`ResetSection.tsx`) is for testing only. AG wants it removed when the app is finished.
 - Not tested on a real phone.

@@ -10,6 +10,10 @@ const isDay = (value: unknown) =>
 const isKind = (value: unknown) => ['w', 'b', 't', 'c'].includes(value as string);
 const isNumberOrNull = (value: unknown) => value === null || Number.isFinite(value);
 
+const isDateKey = (value: unknown) => isText(value) && /^\d{4}-\d{2}-\d{2}$/.test(String(value));
+const isSubsetOf = (value: unknown, allowed: readonly unknown[]) =>
+  Array.isArray(value) && value.every((item) => allowed.includes(item));
+
 const isListOf = (value: unknown, check: (item: Fields) => boolean) =>
   Array.isArray(value) && value.every((item) => isObject(item) && check(item));
 
@@ -31,7 +35,7 @@ function isDoc(id: string, doc: unknown): boolean {
         id.startsWith('s-') &&
         isDay(doc.day) &&
         isText(doc.name) &&
-        /^\d{4}-\d{2}-\d{2}$/.test(String(doc.date)) &&
+        isDateKey(doc.date) &&
         Number.isFinite(doc.start) &&
         isNumberOrNull(doc.end) &&
         isListOf(
@@ -60,6 +64,28 @@ function isDoc(id: string, doc: unknown): boolean {
         id === 'settings' &&
         (doc.rest === undefined ||
           (isObject(doc.rest) && Object.values(doc.rest).every(Number.isFinite)))
+      );
+    case 'coach':
+      return (
+        id === 'coach' &&
+        ['lose', 'build', 'recomp', 'strength', 'health'].includes(doc.goal as string) &&
+        ['m', 'f'].includes(doc.sex as string) &&
+        ['new', 'some', 'advanced'].includes(doc.experience as string) &&
+        ['sitting', 'mixed', 'standing', 'labor'].includes(doc.activity as string) &&
+        [doc.age, doc.days, doc.cardio, doc.sleep, doc.proteinMeals, doc.adjust].every(
+          Number.isFinite,
+        ) &&
+        isSubsetOf(doc.focus, CATEGORIES) &&
+        isSubsetOf(doc.sore, ['shoulders', 'elbows', 'back', 'knees']) &&
+        typeof doc.creatine === 'boolean' &&
+        typeof doc.caution === 'boolean' &&
+        isDateKey(doc.since)
+      );
+    case 'weigh':
+      return (
+        id === 'weigh-ins' &&
+        isObject(doc.log) &&
+        Object.entries(doc.log).every(([date, lb]) => isDateKey(date) && Number.isFinite(lb))
       );
     default:
       return false;

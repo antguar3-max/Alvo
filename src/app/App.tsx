@@ -1,6 +1,8 @@
 import { createHashRouter, Navigate, type RouteObject } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { ConfirmProvider } from '@/components/ConfirmProvider';
+import { CoachPage } from '@/features/coach/CoachPage';
+import { QuestionnairePage } from '@/features/coach/QuestionnairePage';
 import { HistoryPage } from '@/features/history/HistoryPage';
 import { SessionPage } from '@/features/history/SessionPage';
 import { HomePage } from '@/features/home/HomePage';
@@ -25,6 +27,7 @@ export const routes: RouteObject[] = [
         children: [
           { path: '/', element: <HomePage /> },
           { path: '/week', element: <WeekPage /> },
+          { path: '/coach', element: <CoachPage /> },
           { path: '/soon/:slot', element: <SoonPage /> },
         ],
       },
@@ -47,6 +50,7 @@ export const routes: RouteObject[] = [
           { path: 'new', element: <NewExercisePage /> },
         ],
       },
+      { path: '/coach/questions', element: <QuestionnairePage /> },
       { path: '/workout/:id/:step', element: <WorkoutPage /> },
       { path: '*', element: <Navigate to={paths.home} replace /> },
     ],
