@@ -4,7 +4,6 @@ import { useDocs } from '@/data/store';
 import { pluralize } from '@/domain/format';
 import { getProfile, initials } from '@/domain/profile';
 import { computeStreak } from '@/domain/streak';
-import { Logo } from './Logo';
 import { paths } from './paths';
 import { useToday } from './useToday';
 
@@ -21,7 +20,6 @@ export function TopBar() {
         <Icon name="flame" size={22} />
         {current}
       </Link>
-      <Logo />
       <Link to={paths.profile} className="avatar" aria-label="Profile">
         {initials(getProfile(docs).name) || <Icon name="person" size={20} />}
       </Link>
