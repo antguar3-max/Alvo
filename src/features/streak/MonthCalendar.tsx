@@ -7,6 +7,7 @@ import { Icon } from '@/components/Icon';
 import { useDocs } from '@/data/store';
 import { DAY_NAMES, dayIndexOf, toDateKey, WEEK_ORDER } from '@/domain/dates';
 import { isPlanned } from '@/domain/plan';
+import { loggedRestDates } from '@/domain/restDays';
 import { finishedSessions } from '@/domain/sessions';
 
 export function MonthCalendar({ missed }: { missed: Set<string> }) {
@@ -20,6 +21,8 @@ export function MonthCalendar({ missed }: { missed: Set<string> }) {
   const length = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
   // Newest first, so the last write per date is that day's first workout.
   const sessionByDate = new Map(finishedSessions(docs).map((s) => [s.date, s.id]));
+
+  const rested = new Set(loggedRestDates(docs));
 
   const cells = Array.from({ length }, (_, i) => {
     const date = new Date(first.getFullYear(), first.getMonth(), i + 1);
@@ -40,7 +43,13 @@ export function MonthCalendar({ missed }: { missed: Set<string> }) {
       );
     }
     const planned = key >= todayKey && isPlanned(docs, dayIndexOf(date));
-    const status = missed.has(key) ? 'cal-missed' : planned ? 'cal-planned' : '';
+    const status = rested.has(key)
+      ? 'cal-rested'
+      : missed.has(key)
+        ? 'cal-missed'
+        : planned
+          ? 'cal-planned'
+          : '';
     return (
       <span key={key} className={`${status} ${todayClass}`}>
         {i + 1}
@@ -80,6 +89,10 @@ export function MonthCalendar({ missed }: { missed: Set<string> }) {
         <span>
           <i className="cal-trained" />
           Trained
+        </span>
+        <span>
+          <i className="cal-rested" />
+          Rested
         </span>
         <span>
           <i className="cal-missed" />

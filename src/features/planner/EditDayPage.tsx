@@ -27,7 +27,7 @@ export function EditDayPage() {
   async function clearDay() {
     const agreed = await confirm({
       title: `Clear ${DAY_NAMES[day]}?`,
-      body: 'This makes it a rest day. Logged workouts stay in your history.',
+      body: 'This removes everything planned. Logged workouts stay in your history.',
       confirmLabel: 'Clear day',
     });
     if (!agreed) return;
@@ -114,7 +114,7 @@ export function EditDayPage() {
         <ButtonLink variant={plan.ex.length ? undefined : 'primary'} to={paths.exercises(day)}>
           Add exercises
         </ButtonLink>
-        {(plan.ex.length > 0 || plan.name) && (
+        {(plan.ex.length > 0 || plan.name || plan.rest) && (
           <Button variant="ghost" className="danger" onClick={clearDay}>
             Clear day
           </Button>

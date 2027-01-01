@@ -15,9 +15,10 @@ export const isPlanned = (docs: Docs, day: DayIndex) => getPlan(docs, day).ex.le
 
 /** What to save for a plan: keeps `since` right, and null (delete) once nothing is left in it. */
 export function toSavedPlan(plan: PlanDoc, now: Date): PlanDoc | null {
-  const { since, ...rest } = plan;
-  if (plan.ex.length) return { ...rest, since: since ?? toDateKey(now) };
-  return plan.name ? rest : null;
+  const { since, rest, ...kept } = plan;
+  if (plan.ex.length) return { ...kept, since: since ?? toDateKey(now) };
+  if (rest) return { ...kept, rest };
+  return plan.name ? kept : null;
 }
 
 export function newPlannedExercise(

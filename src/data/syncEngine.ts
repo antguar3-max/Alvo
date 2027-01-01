@@ -4,6 +4,7 @@ import {
   markSent,
   mergeRemote,
   newMeta,
+  updateFormat,
   type RemoteDoc,
   type Side,
   type SyncMeta,
@@ -154,7 +155,7 @@ export function createSync({ store, seed, meta: metaStorage, loadRemote, readDoc
       );
     }
     user = next;
-    if (!known) metaStorage.save(newMeta(next.uid, next.email));
+    metaStorage.save(known ? updateFormat(known) : newMeta(next.uid, next.email));
     if (known?.joined) {
       setState({ phase: 'on', email: next.email, problem: undefined });
       run();

@@ -15,7 +15,7 @@ export function TopBar() {
       <Link
         to={paths.streak}
         className={`streak-pill ${current ? 'lit' : ''}`}
-        aria-label={`Streak: ${pluralize(current, 'workout')} in a row`}
+        aria-label={`Streak: ${pluralize(current, 'day')} in a row`}
       >
         <Icon name="flame" size={22} />
         {current}

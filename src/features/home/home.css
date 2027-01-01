@@ -125,6 +125,11 @@
   box-shadow: inset 0 1px #ffffff59;
 }
 
+.week-strip .rested i {
+  background: var(--level-0);
+  color: var(--ink);
+}
+
 .week-strip .today-letter {
   color: var(--ink);
   font-weight: 600;

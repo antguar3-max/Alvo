@@ -43,7 +43,15 @@ export interface PlanDoc {
   name: string;
   /** The date this day first got exercises. Earlier days can't count as missed. */
   since?: string;
+  /** A chosen rest day. Only on days without exercises. */
+  rest?: boolean;
   ex: PlannedExercise[];
+}
+
+/** A rest day that was logged. */
+export interface RestDoc {
+  k: 'rest';
+  date: string;
 }
 
 /** `w` is pounds (miles for cardio). `r` is reps (seconds for holds, minutes for cardio). */
@@ -140,11 +148,18 @@ export interface WeighInsDoc {
 }
 
 /**
- * Every saved document, by id: `plan-0`…`plan-6`, `s-<ms>`, `x-<ms>`, `profile`, `settings`,
+ * Every saved document, by id: `plan-0`…`plan-6`, `s-<ms>`, `r-<date>`, `x-<ms>`, `profile`, `settings`,
  * `coach`, `weigh-ins`.
  */
 export type Doc =
-  PlanDoc | SessionDoc | CustomExerciseDoc | ProfileDoc | SettingsDoc | CoachDoc | WeighInsDoc;
+  | PlanDoc
+  | RestDoc
+  | SessionDoc
+  | CustomExerciseDoc
+  | ProfileDoc
+  | SettingsDoc
+  | CoachDoc
+  | WeighInsDoc;
 export type Docs = Record<string, Doc>;
 
 export type Session = SessionDoc & { id: string };

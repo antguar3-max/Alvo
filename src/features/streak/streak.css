@@ -58,6 +58,13 @@
   font-weight: 600;
 }
 
+.calendar .cal-rested,
+.calendar-key .cal-rested {
+  background: var(--level-0);
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .calendar .cal-missed,
 .calendar-key .cal-missed {
   border: 2px dashed #a8434a;

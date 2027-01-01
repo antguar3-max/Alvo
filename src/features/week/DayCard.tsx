@@ -9,6 +9,7 @@ import { getPlan } from '@/domain/plan';
 import { finishedThisWeek } from '@/domain/sessions';
 import type { DayIndex } from '@/domain/types';
 import { useStartWorkout } from '@/features/workout/useStartWorkout';
+import { useRestDay } from './useRestDay';
 
 interface Props {
   day: DayIndex;
@@ -22,15 +23,18 @@ export function DayCard({ day, open, onToggle }: Props) {
   const startWorkout = useStartWorkout();
   const plan = getPlan(docs, day);
   const finished = finishedThisWeek(docs, day, now);
+  const rest = useRestDay(day);
+  const done = finished || rest.logged;
   const isToday = day === dayIndexOf(now);
-  const isRest = !plan.ex.length;
+  const isEmpty = !plan.ex.length;
+  const title = plan.name || (rest.chosen ? 'Rest day' : isEmpty ? 'No workout' : '');
   const dayName = DAY_NAMES[day];
 
   const label =
     (isToday ? 'Today, ' : '') +
-    `${dayName}, ${plan.name || (isRest ? 'rest' : 'workout')}` +
-    (finished ? ', done' : '');
-  const className = ['day', isRest && !plan.name && 'day-rest', isToday && 'day-today']
+    `${dayName}, ${title.toLowerCase() || 'workout'}` +
+    (done ? ', done' : '');
+  const className = ['day', isEmpty && !plan.name && 'day-rest', isToday && 'day-today']
     .filter(Boolean)
     .join(' ');
 
@@ -44,20 +48,28 @@ export function DayCard({ day, open, onToggle }: Props) {
         onClick={onToggle}
       >
         <span className="day-letter">{dayName.charAt(0)}</span>
-        <span className="day-name">{plan.name || (isRest ? 'Rest' : dayName)}</span>
+        <span className="day-name">{title || dayName}</span>
         <span className="muted small">
-          {finished ? (
+          {done ? (
             <span className="day-done">
               <Icon name="tick" size={20} />
             </span>
           ) : (
-            !isRest && pluralize(plan.ex.length, 'exercise')
+            !isEmpty && pluralize(plan.ex.length, 'exercise')
           )}
         </span>
       </button>
       {open && (
         <div className="day-body">
-          {isRest && <p className="muted">Nothing planned.</p>}
+          {isEmpty && (
+            <p className="muted">
+              {rest.logged
+                ? 'Logged. It counts toward your streak.'
+                : rest.chosen
+                  ? 'Log it on the day to add to your streak.'
+                  : 'Plan a workout, or make it a rest day.'}
+            </p>
+          )}
           {plan.ex.map((e) => (
             <div className="pair" key={e.id}>
               <span>{e.n}</span>
@@ -65,8 +77,17 @@ export function DayCard({ day, open, onToggle }: Props) {
             </div>
           ))}
           <div className="row">
-            {isRest ? (
-              <ButtonLink variant="primary" to={paths.editDay(day)}>
+            {rest.canLog && (
+              <Button variant="primary" onClick={() => rest.log(true)}>
+                Log rest day
+              </Button>
+            )}
+            {rest.logged && <Button onClick={() => rest.log(false)}>Undo</Button>}
+            {isEmpty && !rest.chosen && (
+              <Button onClick={() => rest.choose()}>Make it a rest day</Button>
+            )}
+            {isEmpty ? (
+              <ButtonLink variant={rest.chosen ? undefined : 'primary'} to={paths.editDay(day)}>
                 Create workout
               </ButtonLink>
             ) : (

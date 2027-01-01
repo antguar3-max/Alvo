@@ -28,18 +28,19 @@ To add a built-in exercise, add a row to `catalog.ts`, and a tip to `tips.ts` if
 
 All state is `docs`, an `{id: document}` map typed in `src/domain/types.ts`. Read it with `useDocs()` and write only through `store.put` or `store.putAll`. Never change a document in place.
 
-| Id                   | Contents                                                                                       |
-| -------------------- | ---------------------------------------------------------------------------------------------- |
-| `plan-0` to `plan-6` | A day's plan. **0 is Monday, 6 is Sunday**, though screens list Sunday first                   |
-| `s-<timestamp>`      | A workout. `end` is null while in progress. Sets are `{w, r}` plus `d` (ticked) until finished |
-| `x-<timestamp>`      | A custom exercise                                                                              |
-| `profile`            | Name, weight, height, goals, goal weight                                                       |
-| `settings`           | Rest timer length per exercise                                                                 |
-| `coach`              | Coach questionnaire answers and the calorie correction                                         |
-| `weigh-ins`          | Body weight by date                                                                            |
+| Id                   | Contents                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `plan-0` to `plan-6` | A day's plan. **0 is Monday, 6 is Sunday**, though screens list Sunday first. `rest` marks a chosen rest day |
+| `s-<timestamp>`      | A workout. `end` is null while in progress. Sets are `{w, r}` plus `d` (ticked) until finished               |
+| `r-<date>`           | A logged rest day                                                                                            |
+| `x-<timestamp>`      | A custom exercise                                                                                            |
+| `profile`            | Name, weight, height, goals, goal weight                                                                     |
+| `settings`           | Rest timer length per exercise                                                                               |
+| `coach`              | Coach questionnaire answers and the calorie correction                                                       |
+| `weigh-ins`          | Body weight by date                                                                                          |
 
 - It is saved in `localStorage` under `tw`, in the same shape as the original app. Changing a shape or an exercise id needs a migration, or saved history breaks.
-- A new kind of document also needs a check in `backup.ts`, or backups containing it won't import.
+- A new kind of document also needs a check in `backup.ts`, or backups containing it won't import. Also raise `FORMAT` in `domain/sync.ts`, or devices on the old version never receive it.
 - **The repository is public.** Never commit names, body stats or workout logs, including in `seed.ts` and tests.
 
 ## Accounts and sync
@@ -74,7 +75,7 @@ The device is saved first, and the account is a copy. The app must keep working 
 
 ## Behavior to keep
 
-- Rest days don't break the streak. A missed planned day does, unless made up by Saturday.
+- Workouts and logged rest days add to the streak. Only a chosen rest day can be logged, on the day or later that week. An unlogged rest day or empty day changes nothing. A missed planned day breaks it, unless made up by Saturday.
 - Muscle map counts sets since Sunday: 1 to 5 dark red, 6 to 11 red, 12 or more bright red.
 - On assisted dips and pull-ups the logged weight is help, so lower is better. Any PR logic must flip for these.
 

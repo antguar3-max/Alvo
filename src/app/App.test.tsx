@@ -125,3 +125,19 @@ it('adds the tapped exercise even if leaving the search box rewrites the search'
   await user.click(screen.getByRole('button', { name: /^Pec Deck/ }));
   expect(store.getState().docs['plan-0']).toMatchObject({ ex: [{ id: 'pec-deck' }] });
 });
+
+it('logs a chosen rest day toward the streak, and can undo it', async () => {
+  const { user } = open('/');
+  await user.click(button('Make it a rest day'));
+  await user.click(button('Log rest day'));
+  expect(link('Streak: 1 day in a row')).toBeTruthy();
+  await user.click(button('Undo'));
+  expect(link('Streak: 0 days in a row')).toBeTruthy();
+});
+
+it('turns a rest day back into a workout day when an exercise is added', async () => {
+  const { user } = open('/week/monday/exercises', { 'plan-0': plan(0, { ex: [], rest: true }) });
+  await user.type(screen.getByRole('searchbox'), 'pec deck');
+  await user.click(button(/^Pec Deck/));
+  expect(store.getState().docs['plan-0']).not.toHaveProperty('rest');
+});

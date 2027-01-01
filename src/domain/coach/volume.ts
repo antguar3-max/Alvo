@@ -159,7 +159,9 @@ export function suggestDay(docs: Docs, muscle: CoachedMuscle, answers: CoachDoc)
   );
   const short = days.find((day) => size(day) < 4);
   const free =
-    days.length < answers.days ? WEEK_ORDER.find((day) => !days.includes(day)) : undefined;
+    days.length < answers.days
+      ? WEEK_ORDER.find((day) => !days.includes(day) && !getPlan(docs, day).rest)
+      : undefined;
   return sameMuscle ?? short ?? free ?? days[0] ?? 0;
 }
 

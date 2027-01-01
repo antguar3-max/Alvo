@@ -238,6 +238,8 @@ describe('volume', () => {
     const four = plan(6, { ex: ['a', 'b', 'c', 'pec-deck'].map((id) => planned(id)) });
     expect(suggestDay({ 'plan-6': four }, 'Chest', answers())).toBe(6);
     expect(suggestDay({ 'plan-6': four }, 'Back', answers())).toBe(0);
+    const resting = { 'plan-6': four, 'plan-0': plan(0, { ex: [], rest: true }) };
+    expect(suggestDay(resting, 'Back', answers())).toBe(1);
     expect(suggestDay({ 'plan-6': four }, 'Back', answers({ days: 1 }))).toBe(6);
   });
 });

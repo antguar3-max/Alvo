@@ -83,9 +83,9 @@ beforeEach(() => {
 });
 afterEach(() => vi.useRealTimers());
 
-function device(saved: Docs | null = null) {
+function device(saved: Docs | null = null, savedMeta: SyncMeta | null = null) {
   let docs = saved;
-  let meta: SyncMeta | null = null;
+  let meta = savedMeta;
   const store = createDocStore(
     { load: () => docs, save: (next) => void (docs = next), onExternalChange: () => () => {} },
     SEED,
@@ -98,7 +98,7 @@ function device(saved: Docs | null = null) {
     loadRemote: async () => remote,
     readDocs: () => store.getState().docs,
   });
-  return { store, sync, docs: () => store.getState().docs };
+  return { store, sync, docs: () => store.getState().docs, meta: () => meta };
 }
 
 const settle = () => vi.advanceTimersByTimeAsync(2_000);
@@ -209,6 +209,23 @@ describe('sync', () => {
     // Clearing the device must not delete anything from the account.
     const again = await signedIn();
     expect(again.docs()).toHaveProperty('s-1');
+  });
+
+  it('downloads everything again after an update that reads more kinds of documents', async () => {
+    const laptop = await signedIn();
+    const phone = await signedIn();
+    laptop.store.put('r-2027-01-04', { k: 'rest', date: '2027-01-04' });
+    await settle();
+    // What an old version would leave: the document skipped, and the cursor past it.
+    const old = phone.meta()!;
+    delete old.times['r-2027-01-04'];
+    const updated = device(
+      Object.fromEntries(Object.entries(phone.docs()).filter(([id]) => id !== 'r-2027-01-04')),
+      { ...old, format: undefined, cursor: 10 ** 9 },
+    );
+    await updated.sync.signIn('a@example.com', 'secret');
+    await settle();
+    expect(updated.docs()).toHaveProperty('r-2027-01-04');
   });
 
   it('keeps accounts apart', async () => {

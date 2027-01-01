@@ -20,7 +20,7 @@ export function StreakPage() {
           <Icon name="flame" size={64} />
           <b>{current}</b>
           <span>
-            {current === 1 ? 'workout' : 'workouts'} in a row
+            {current === 1 ? 'day' : 'days'} in a row
             <br />
             <span className="muted">Best: {best}</span>
           </span>
@@ -29,8 +29,8 @@ export function StreakPage() {
       <MonthCalendar missed={missed} />
       <WeeklyBars weeks={trainedDaysPerWeek(docs, today)} />
       <p className="muted small">
-        Rest days don't break your streak. Missing a planned workout does, unless you make it up
-        that same week.
+        Workouts and logged rest days add to your streak. Forgetting to log a rest day doesn't break
+        it. Missing a planned workout does, unless you make it up that same week.
       </p>
     </>
   );

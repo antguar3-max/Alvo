@@ -10,6 +10,12 @@ export interface RemoteDoc {
   saved: number;
 }
 
+/**
+ * Raise this when the app learns a new kind of document. An older version skips what it can't
+ * read, so after updating, a device downloads everything once to pick up what it skipped.
+ */
+export const FORMAT = 2;
+
 /** What this device remembers about its account. */
 export interface SyncMeta {
   uid: string;
@@ -22,6 +28,8 @@ export interface SyncMeta {
   pending: Record<string, number>;
   /** Latest `saved` seen, so only newer documents are downloaded. */
   cursor: number;
+  /** The FORMAT this device last synced with. */
+  format?: number;
 }
 
 export type Changes = Record<string, Doc | null>;
@@ -34,7 +42,11 @@ export const newMeta = (uid: string, email: string): SyncMeta => ({
   times: {},
   pending: {},
   cursor: 0,
+  format: FORMAT,
 });
+
+export const updateFormat = (meta: SyncMeta): SyncMeta =>
+  meta.format === FORMAT ? meta : { ...meta, cursor: 0, format: FORMAT };
 
 /** The starting plan is older than anything a person entered. */
 const SEED_TIME = 0;

@@ -29,8 +29,11 @@ export function isDoc(id: string, doc: unknown): boolean {
         id === `plan-${doc.day}` &&
         isDay(doc.day) &&
         isText(doc.name) &&
+        (doc.rest === undefined || typeof doc.rest === 'boolean') &&
         isListOf(doc.ex, isExercise)
       );
+    case 'rest':
+      return isDateKey(doc.date) && id === `r-${doc.date}`;
     case 'session':
       return (
         id.startsWith('s-') &&
