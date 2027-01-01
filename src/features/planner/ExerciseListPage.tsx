@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { paths } from '@/app/paths';
 import { ButtonLink } from '@/components/Button';
 import { Icon } from '@/components/Icon';
@@ -10,6 +11,7 @@ import { usePicker } from './picker';
 
 export function ExerciseListPage() {
   const { day, plan, query, setQuery, category, setCategory, added, add, remove } = usePicker();
+  const searchBox = useRef<HTMLInputElement>(null);
   const results = searchExercises(exerciseLibrary(useDocs()), query, category);
   const planned = new Set(plan.ex.map((e) => e.id));
 
@@ -20,10 +22,14 @@ export function ExerciseListPage() {
         back={{ to: paths.editDay(day), label: `Back to ${DAY_NAMES[day]}` }}
       />
       <input
+        ref={searchBox}
         type="search"
         placeholder="Search by name or equipment"
         aria-label="Search exercises"
         autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="off"
+        spellCheck={false}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
@@ -49,7 +55,15 @@ export function ExerciseListPage() {
               key={exercise.id}
               aria-pressed={isPlanned}
               disabled={isPlanned && !added.includes(exercise.id)}
-              onClick={() => (isPlanned ? remove(exercise.id) : add(exercise))}
+              // Keeps focus in the search box until the click lands. Leaving it lets autocorrect
+              // rewrite the search, which would swap this exercise out from under the tap.
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => {
+                if (isPlanned) remove(exercise.id);
+                else add(exercise);
+                // Puts the phone keyboard away.
+                searchBox.current?.blur();
+              }}
             >
               <span>
                 {exercise.name}

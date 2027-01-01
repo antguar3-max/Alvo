@@ -46,6 +46,8 @@ export function NewExercisePage() {
           <input
             ref={nameInput}
             maxLength={50}
+            autoCorrect="off"
+            spellCheck={false}
             value={name}
             onChange={(event) => setName(event.target.value)}
           />

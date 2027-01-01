@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
@@ -113,3 +113,15 @@ it.each(['/nope', '/week/someday/edit', '/workout/s-404/1', '/history/s-404'])(
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeTruthy();
   },
 );
+
+it('adds the tapped exercise even if leaving the search box rewrites the search', async () => {
+  const { user } = open('/week/monday/exercises');
+  const search = screen.getByRole('searchbox');
+  // Autocorrect replaces the word as the box loses focus, before the tap becomes a click.
+  search.addEventListener('blur', () =>
+    fireEvent.change(search, { target: { value: 'something else' } }),
+  );
+  await user.type(search, 'pec deck');
+  await user.click(screen.getByRole('button', { name: /^Pec Deck/ }));
+  expect(store.getState().docs['plan-0']).toMatchObject({ ex: [{ id: 'pec-deck' }] });
+});
