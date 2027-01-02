@@ -18,6 +18,7 @@ import {
   updateSet,
 } from '@/domain/sessions';
 import type { SessionDoc } from '@/domain/types';
+import { saveAndReward } from '@/features/level/rewards';
 import { FormTips } from './FormTips';
 import { LastTime } from './LastTime';
 import { RestBar } from './RestBar';
@@ -76,7 +77,7 @@ export function WorkoutPage() {
       }));
     if (!agreed) return;
     restTimer.stop();
-    save(finishSession(session, new Date()));
+    saveAndReward({ [id]: finishSession(session, new Date()) });
   }
 
   async function discard() {

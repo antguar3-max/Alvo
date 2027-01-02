@@ -22,7 +22,7 @@ export function ResetSection() {
   async function reset() {
     const agreed = await confirm({
       title: 'Reset logged workouts?',
-      body: `This deletes ${pluralize(sessions.length, 'workout')}, plus your rest days, streak, muscle map and last-time numbers${signedIn ? ', on all your devices' : ''}. It can't be undone.`,
+      body: `This deletes ${pluralize(sessions.length, 'workout')}, plus your rest days, streak, workout XP, muscle map and last-time numbers${signedIn ? ', on all your devices' : ''}. It can't be undone.`,
       confirmLabel: 'Reset',
     });
     if (!agreed) return;

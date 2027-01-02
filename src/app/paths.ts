@@ -23,6 +23,7 @@ export const paths = {
   history: '/history',
   session: (id: string) => `/history/${id}`,
   streak: '/streak',
+  level: '/level',
   profile: '/profile',
   signIn: '/sign-in',
   coach: '/coach',

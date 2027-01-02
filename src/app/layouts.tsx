@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { useStore } from '@/data/store';
 import { SyncNotice } from '@/features/account/SyncNotice';
+import { RewardToast } from '@/features/level/RewardToast';
 import { TabBar } from './TabBar';
 import { TopBar } from './TopBar';
 
@@ -23,6 +24,7 @@ export function RootLayout() {
       )}
       <SyncNotice />
       <Outlet />
+      <RewardToast />
     </main>
   );
 }

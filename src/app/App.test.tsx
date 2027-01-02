@@ -59,6 +59,12 @@ it('plans a day, logs a workout and shows the results', async () => {
   expect(router.state.location.pathname).toMatch(/^\/history\/s-/);
   expect(screen.getByText('102.5 × 8')).toBeTruthy();
   expect(finishedSessions(store.getState().docs)).toHaveLength(1);
+
+  // The pop-up says what it earned and leads to the Level page.
+  await user.click(link(/^\+100 XP.*Day one$/));
+  expect(screen.getByText('100 XP to level 2')).toBeTruthy();
+  expect(screen.getByText('1 of 12')).toBeTruthy();
+  expect(screen.getAllByRole('img', { name: 'Unlocked' })).toHaveLength(1);
 });
 
 it('offers the workout in progress instead of starting a second one', async () => {

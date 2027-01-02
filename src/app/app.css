@@ -28,6 +28,33 @@
   fill: var(--red);
 }
 
+.level-pill {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--matte);
+  box-shadow: var(--edge);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.level-pill span {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--well);
+}
+
+.level-pill i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--hot);
+}
+
 .avatar {
   display: grid;
   place-items: center;

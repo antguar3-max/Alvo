@@ -1,10 +1,11 @@
-import { store, useDocs } from '@/data/store';
+import { useDocs } from '@/data/store';
 import { useToday } from '@/app/useToday';
 import { dateInWeek, toDateKey } from '@/domain/dates';
 import { getPlan } from '@/domain/plan';
 import { isRestLogged, restLogChange, makeRestDay } from '@/domain/restDays';
 import { finishedSessions } from '@/domain/sessions';
 import type { DayIndex } from '@/domain/types';
+import { saveAndReward } from '@/features/level/rewards';
 import { savePlan } from '@/features/planner/usePlanEditor';
 
 /** A day of the current week as a rest day. */
@@ -22,6 +23,6 @@ export function useRestDay(day: DayIndex) {
     canLog:
       chosen && !logged && key <= today && !finishedSessions(docs).some((s) => s.date === key),
     choose: () => savePlan(day, makeRestDay),
-    log: (done: boolean) => store.putAll(restLogChange(date, done)),
+    log: (done: boolean) => saveAndReward(restLogChange(date, done)),
   };
 }

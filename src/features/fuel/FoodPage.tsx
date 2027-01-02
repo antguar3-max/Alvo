@@ -19,6 +19,7 @@ import {
   type Macro,
 } from '@/domain/food';
 import type { FoodEntry, Meal } from '@/domain/types';
+import { saveAndReward } from '@/features/level/rewards';
 import './fuel.css';
 
 const MACRO_NAMES: Record<Macro, string> = { protein: 'Protein', carbs: 'Carbs', fat: 'Fat' };
@@ -65,7 +66,7 @@ function FoodForm({ date, meal, food }: { date: string; meal: Meal; food?: FoodE
       return;
     }
     const saved = { id: food?.id ?? String(Date.now()), meal, ...result.food };
-    store.putAll(saveFood(store.getState().docs, date, saved));
+    saveAndReward(saveFood(store.getState().docs, date, saved));
     void navigate(back, { replace: true });
   }
 

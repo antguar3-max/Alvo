@@ -73,13 +73,21 @@ The food tracker. Foods are typed in by hand, by meal: AG wants it manual for no
 - Goals come from `planNutrition`. When that returns null, show totals without goals, so the Coach's safety limits hold here too.
 - A day is one document, so if two devices add food to the same day while offline, the later one wins.
 
+## Levels and achievements
+
+`domain/level.ts` works out XP, levels and achievements from the logs. Nothing extra is saved, so past logs count and deleting a log takes its XP back.
+
+- A workout earns 100 XP once a day, and each meal tracked earns 20 once a day. A new way to earn goes in `tally`, an achievement in `RULES`.
+- Reward training and logging only. Never reward eating less, losing weight or skipping rest.
+- Log things that earn XP through `saveAndReward`, which shows the pop-up. Syncing and importing don't.
+
 ## Rules AG has set
 
 - Dark look: matte black, metallic red accent, brushed steel buttons, very subtle background texture. No blue accent, no weight plate art, no diamond plate.
 - No target weight when planning. Weight is entered during the workout, and last time's numbers are shown.
 - Workouts show one exercise at a time on their own page, without the bottom tabs.
 - Week view uses day letters, no dates. No suggested splits.
-- Home is the middle tab and opens first. Streak and Profile are separate pages.
+- Home is the middle tab and opens first. Streak, Level and Profile are separate pages.
 - AG trains 2 sets per exercise, to failure.
 
 ## Behavior to keep
