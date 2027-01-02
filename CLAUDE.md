@@ -59,6 +59,16 @@ The device is saved first, and the account is a copy. The app must keep working 
 - The Firebase config is public by design. Never commit a service account key.
 - Test against the Firebase emulator (build with `VITE_FIREBASE_EMULATOR=1`), never the real project.
 
+## Home
+
+Top to bottom: the day's quote, today's workout, rings, muscles, the week, next and last workouts. AG picked this layout from mockups.
+
+- Every part opens its page: the workout card its day, rings Fuel or Mind, muscles `/muscles`.
+- Today's card shows only the name, counts and one main button. Never list the exercises there. Its body lights up what that workout trains (`workoutFocus`).
+- `domain/rings.ts` fills the rings. Food goals come from Coach and water from AG's goal, with no goal shown until there is one.
+- Quotes in `domain/quotes.ts` are written for Alvo. Don't add someone else's words without checking who said them.
+- The body drawing is open source. Keep its license in `public/licenses.txt`.
+
 ## Coach
 
 `src/domain/coach/` turns the questionnaire into calories, protein, weekly sets per muscle and ranked advice.
@@ -105,6 +115,7 @@ Sleep and a journal, one of each a day, in `domain/mind.ts` and `features/mind/`
 ## Rules AG has set
 
 - Dark look: matte black, metallic red accent, brushed steel buttons, very subtle background texture. No blue accent, no weight plate art, no diamond plate.
+- Screens should have bold graphics but few words and numbers: not basic, not distracting, right to the point.
 - No target weight when planning. Weight is entered during the workout, and last time's numbers are shown.
 - Workouts show one exercise at a time on their own page, without the bottom tabs.
 - Week view uses day letters, no dates. No suggested splits.

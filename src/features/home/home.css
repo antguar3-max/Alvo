@@ -1,91 +1,249 @@
+.quote {
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: #c9ccd1;
+}
+
+/* Today: tapping anywhere but a button opens the workout */
+
 .today {
-  background: repeating-linear-gradient(90deg, #ffffff09 0 1px, #0000 1px 3px), var(--metal);
-  color: #fff;
-  box-shadow:
-    inset 0 1px #ffffff59,
-    inset 0 -1px #0006,
-    0 14px 34px #0009;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 214px;
+  margin-bottom: 12px;
+  padding: 20px;
   border-radius: 20px;
-  padding: 22px;
+  background: linear-gradient(100deg, #1f2023 40%, #2c0d12);
+  box-shadow: var(--edge);
 }
 
-.today h2 {
-  font-size: clamp(40px, 12vw, 56px);
-  line-height: 1;
-  margin: 4px 0 14px;
+.today .body-figure {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: -58px;
+  width: auto;
+  height: 100%;
+  opacity: 0.85;
 }
 
-.today .pair {
-  padding: 5px 0;
+/* Fades the body out behind the words */
+.today::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #1b1c1f 42%, #1b1c1f00 82%);
+}
+
+.today > span,
+.today > p {
+  max-width: 62%;
+  font-size: 15px;
+  color: #c9ccd1;
+}
+
+.today h1 {
+  max-width: 66%;
+  padding: 0;
+  font-size: 44px;
+  background: none;
+  color: var(--ink);
+}
+
+.today h1.long {
+  font-size: 30px;
+}
+
+.today h1 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .today .row {
-  margin-top: 18px;
+  position: relative;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.today .btn {
+  min-height: 50px;
+  border-radius: 14px;
+  padding: 0 24px;
 }
 
 .today .btn:not(.btn-primary) {
-  border-color: #ffffff80;
+  border-color: #ffffff59;
+  background: #1b1c1fcc;
 }
 
-.today-total {
-  margin-top: 6px;
+/* Rings */
+
+.rings {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
 }
 
-.body-map {
+.rings > a svg {
+  width: 100%;
+  max-width: 220px;
+  margin: auto;
+}
+
+.rings circle {
+  fill: none;
+}
+
+.ring-track {
+  stroke: #26282c;
+}
+
+.ring-fill {
+  stroke-linecap: round;
+  animation: ring-fill 0.9s ease-out;
+}
+
+@keyframes ring-fill {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-fill {
+    animation: none;
+  }
+}
+
+.rings div a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+}
+
+.rings div i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.rings div span span {
+  display: block;
+  line-height: 1.2;
+}
+
+.rings b {
+  display: block;
+  font: 600 21px/1.1 var(--font-display);
+}
+
+.ring-calories-light {
+  stop-color: #ff6a70;
+}
+
+.ring-calories-dark {
+  stop-color: #a31522;
+}
+
+.ring-dot-calories {
+  background: #e5434c;
+}
+
+.ring-protein-light {
+  stop-color: #ffb3b5;
+}
+
+.ring-protein-dark {
+  stop-color: #e5434c;
+}
+
+.ring-dot-protein {
+  background: #ffb3b5;
+}
+
+.ring-water-light {
+  stop-color: #ffffff;
+}
+
+.ring-water-dark {
+  stop-color: #8d939b;
+}
+
+.ring-dot-water {
+  background: #f3f4f5;
+}
+
+.ring-sleep-light {
+  stop-color: #9aa0a8;
+}
+
+.ring-sleep-dark {
+  stop-color: #565b63;
+}
+
+.ring-dot-sleep {
+  background: #7d838b;
+}
+
+/* Muscles */
+
+.muscles-card {
+  display: block;
+}
+
+.muscles-card > .row svg {
+  color: var(--muted);
+}
+
+.body-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  max-width: 420px;
+  gap: 26px;
+  max-width: 300px;
   margin: 14px auto 4px;
 }
 
-.body-map svg {
-  width: 100%;
-  height: auto;
+.muscle-sets {
+  display: grid;
+  gap: 10px;
 }
 
-.body-map path {
-  stroke: #0e0f10;
-  stroke-width: 1;
+.muscle-sets .pair {
+  padding: 0;
 }
 
-.body-map .outline {
-  fill: #24262a;
-  stroke: #4a4e55;
+.muscle-bar {
+  height: 6px;
+  margin-top: 5px;
+  border-radius: 3px;
+  background: var(--well);
 }
 
-.level-0 {
-  fill: var(--level-0);
+.muscle-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
 }
 
 .level-1 {
-  fill: var(--level-1);
   background: var(--level-1);
 }
 
 .level-2 {
-  fill: var(--level-2);
   background: var(--level-2);
 }
 
 .level-3 {
-  fill: var(--level-3);
   background: var(--level-3);
-}
-
-.muscle-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin-top: 10px;
-}
-
-.muscle-key i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  margin-right: 7px;
 }
 
 .week-strip {

@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { paths } from '@/app/paths';
 import { useDocs } from '@/data/store';
 import { getAnswers, getBody } from '@/domain/coach/body';
-import { planNutrition } from '@/domain/coach/nutrition';
+import { savedNutritionPlan } from '@/domain/coach/nutrition';
 import { totalNutrients } from '@/domain/food';
 import { formatNumber } from '@/domain/format';
 import { getProfile } from '@/domain/profile';
@@ -13,7 +13,7 @@ export function DayTotals({ foods }: { foods: FoodEntry[] }) {
   const docs = useDocs();
   const answers = getAnswers(docs);
   const body = getBody(getProfile(docs));
-  const plan = answers && body ? planNutrition(answers, body) : null;
+  const plan = savedNutritionPlan(docs);
   const total = totalNutrients(foods);
   const left = plan ? Math.round(plan.calories) - Math.round(total.kcal) : 0;
 

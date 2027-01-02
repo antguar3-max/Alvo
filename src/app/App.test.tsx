@@ -5,7 +5,7 @@ import { RouterProvider } from 'react-router/dom';
 import { beforeEach, expect, it } from 'vitest';
 import { ConfirmProvider } from '@/components/ConfirmProvider';
 import { store } from '@/data/store';
-import { dayIndexOf } from '@/domain/dates';
+import { DAY_NAMES, dayIndexOf } from '@/domain/dates';
 import { finishedSessions } from '@/domain/sessions';
 import type { Docs } from '@/domain/types';
 import { plan, planned, session } from '@/test/builders';
@@ -168,4 +168,23 @@ it('announces a new PR, and shows its history and graph from Profile', async () 
   chart.focus();
   await user.keyboard('{ArrowLeft}');
   expect(screen.getByText('Jan 4: 126.7 lb')).toBeTruthy();
+});
+
+it('opens the matching page from each part of Home', async () => {
+  const today = dayIndexOf(new Date());
+  const { user, router } = open('/', { [`plan-${today}`]: plan(today, { name: 'Push' }) });
+  const at = () => router.state.location.pathname + router.state.location.search;
+  const opens = async (name: RegExp | string, address: string) => {
+    await user.click(link(name));
+    expect(at()).toBe(address);
+    await user.click(link('Home'));
+  };
+  await opens('Push', `/week?day=${DAY_NAMES[today].toLowerCase()}`);
+  await opens(/^Calories: 0/, '/fuel');
+  await opens(/^Protein: 0 g/, '/fuel');
+  await opens(/^Water: 0 oz/, '/fuel');
+  await opens('Sleep: Not logged, goal 7 h', '/mind?tab=sleep');
+  await opens('Muscles this week', '/muscles');
+  await user.click(button('Start workout'));
+  expect(at()).toMatch(/^\/workout\/s-/);
 });

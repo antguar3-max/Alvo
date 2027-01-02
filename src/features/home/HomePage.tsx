@@ -4,9 +4,11 @@ import { useToday } from '@/app/useToday';
 import { useDocs } from '@/data/store';
 import { addDays, DAY_NAMES, dayIndexOf, formatShortDate, toDateKey } from '@/domain/dates';
 import { getPlan, isPlanned } from '@/domain/plan';
+import { quoteOfTheDay } from '@/domain/quotes';
 import { finishedSessions } from '@/domain/sessions';
 import './home.css';
-import { MusclesWorked } from './MusclesWorked';
+import { MusclesCard } from './MusclesCard';
+import { RingsCard } from './RingsCard';
 import { TodayCard } from './TodayCard';
 import { WeekStrip } from './WeekStrip';
 
@@ -20,12 +22,10 @@ export function HomePage() {
 
   return (
     <>
-      <header className="page-header">
-        <p className="muted">{today.toLocaleDateString('en-US', { weekday: 'long' })}</p>
-        <h1>{today.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}</h1>
-      </header>
+      <p className="quote">{quoteOfTheDay(today)}</p>
       <TodayCard />
-      <MusclesWorked />
+      <RingsCard />
+      <MusclesCard />
       <WeekStrip />
       {(next || last) && (
         <section className="section">

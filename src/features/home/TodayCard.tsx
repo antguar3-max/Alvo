@@ -1,23 +1,44 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router';
 import { paths } from '@/app/paths';
 import { useToday } from '@/app/useToday';
+import { BodyFigure } from '@/components/BodyFigure';
 import { Button, ButtonLink } from '@/components/Button';
 import { useDocs } from '@/data/store';
 import { DAY_NAMES, dayIndexOf, toDateKey } from '@/domain/dates';
-import { formatTarget, pluralize } from '@/domain/format';
+import { pluralize } from '@/domain/format';
+import { workoutFocus } from '@/domain/muscles';
 import { getPlan } from '@/domain/plan';
 import { activeSession, countSets, countTickedSets, finishedSessions } from '@/domain/sessions';
 import { useRestDay } from '@/features/week/useRestDay';
 import { resumePath } from '@/features/workout/resumePath';
 import { useStartWorkout } from '@/features/workout/useStartWorkout';
 
-const PREVIEW_COUNT = 4;
+/** Enough sets for the middle red, so the card stays calmer than the week's muscle map. */
+const LIT_SETS = 6;
+/** Longer names get a smaller size. */
+const SHORT_TITLE = 9;
 
-function Frame({ label, title, children }: { label: string; title: string; children: ReactNode }) {
+interface FrameProps {
+  label: string;
+  title: string;
+  /** Where tapping the card goes. */
+  to: string;
+  /** Lights up the muscles these train. */
+  exercises?: { id: string }[];
+  children: ReactNode;
+}
+
+function Frame({ label, title, to, exercises = [], children }: FrameProps) {
+  const { muscles, side, crop } = workoutFocus(useDocs(), exercises);
+  const lit = Object.fromEntries(muscles.map((muscle) => [muscle, LIT_SETS]));
   return (
     <section className="today">
+      <BodyFigure side={side} crop={crop} sets={lit} />
       <span>{label}</span>
-      <h2>{title}</h2>
+      <h1 className={title.length > SHORT_TITLE ? 'long' : ''}>
+        <Link to={to}>{title}</Link>
+      </h1>
       {children}
     </section>
   );
@@ -35,7 +56,7 @@ export function TodayCard() {
   const active = activeSession(docs);
   if (active) {
     return (
-      <Frame label="In progress" title={active.name}>
+      <Frame label="In progress" title={active.name} to={resumePath(active)} exercises={active.ex}>
         <p>
           {countTickedSets(active)} of {pluralize(countSets(active), 'set')} done
         </p>
@@ -51,7 +72,12 @@ export function TodayCard() {
   const finished = finishedSessions(docs).find((s) => s.date === toDateKey(today));
   if (finished) {
     return (
-      <Frame label="Today, done" title={finished.name}>
+      <Frame
+        label="Today, done"
+        title={finished.name}
+        to={paths.session(finished.id)}
+        exercises={finished.ex}
+      >
         <p>{pluralize(countSets(finished), 'set')} logged</p>
         <div className="row">
           <ButtonLink variant="primary" to={paths.session(finished.id)}>
@@ -64,7 +90,7 @@ export function TodayCard() {
 
   if (rest.logged) {
     return (
-      <Frame label="Today, done" title="Rest day">
+      <Frame label="Today, done" title="Rest day" to={paths.week(day)}>
         <p>Logged. It counts toward your streak.</p>
         <div className="row">
           <Button onClick={() => rest.log(false)}>Undo</Button>
@@ -75,7 +101,7 @@ export function TodayCard() {
 
   if (!plan.ex.length && rest.chosen) {
     return (
-      <Frame label="Today" title="Rest day">
+      <Frame label="Today" title="Rest day" to={paths.week(day)}>
         <p>Log it to add to your streak.</p>
         <div className="row">
           <Button variant="primary" onClick={() => rest.log(true)}>
@@ -88,7 +114,7 @@ export function TodayCard() {
 
   if (!plan.ex.length) {
     return (
-      <Frame label="Today" title="No workout">
+      <Frame label="Today" title="No workout" to={paths.week(day)}>
         <p>Plan one, or make it a rest day.</p>
         <div className="row">
           <Button onClick={() => rest.choose()}>Make it a rest day</Button>
@@ -100,25 +126,21 @@ export function TodayCard() {
     );
   }
 
-  const hidden = plan.ex.length - PREVIEW_COUNT;
   const sets = plan.ex.reduce((total, e) => total + e.sets, 0);
   return (
-    <Frame label="Today's workout" title={plan.name || DAY_NAMES[day]}>
-      {plan.ex.slice(0, PREVIEW_COUNT).map((e) => (
-        <div className="pair" key={e.id}>
-          <span>{e.n}</span>
-          <b>{formatTarget(e.k, e)}</b>
-        </div>
-      ))}
-      <p className="today-total">
-        {hidden > 0 && `${hidden} more, `}
-        {pluralize(sets, 'set')} total
+    <Frame
+      label="Today's workout"
+      title={plan.name || DAY_NAMES[day]}
+      to={paths.week(day)}
+      exercises={plan.ex}
+    >
+      <p>
+        {pluralize(plan.ex.length, 'exercise')}, {pluralize(sets, 'set')}
       </p>
       <div className="row">
         <Button variant="primary" onClick={() => startWorkout(day)}>
           Start workout
         </Button>
-        <ButtonLink to={paths.week(day)}>View</ButtonLink>
       </div>
     </Frame>
   );

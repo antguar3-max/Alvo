@@ -1,0 +1,51 @@
+.body-figure {
+  width: 100%;
+  height: auto;
+}
+
+.body-figure path {
+  stroke: #0c0d0e;
+  stroke-width: 1.5;
+}
+
+.body-figure .body-outline {
+  fill: #131417;
+  stroke: #8b9199;
+  stroke-width: 2.5;
+}
+
+.body-hair {
+  fill: #2a2c30;
+}
+
+.muscle-0-light {
+  stop-color: #7b818a;
+}
+
+.muscle-0-dark {
+  stop-color: #3d4148;
+}
+
+.muscle-1-light {
+  stop-color: #9a1c29;
+}
+
+.muscle-1-dark {
+  stop-color: #5a0d16;
+}
+
+.muscle-2-light {
+  stop-color: #dd2f3e;
+}
+
+.muscle-2-dark {
+  stop-color: #8d1220;
+}
+
+.muscle-3-light {
+  stop-color: #ff6a70;
+}
+
+.muscle-3-dark {
+  stop-color: #cf2432;
+}

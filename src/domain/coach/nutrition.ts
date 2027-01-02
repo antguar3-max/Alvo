@@ -1,5 +1,6 @@
-import type { CoachDoc, CoachGoal, DailyActivity } from '../types';
-import { weightAtBmi, type Body } from './body';
+import { getProfile } from '../profile';
+import type { CoachDoc, CoachGoal, DailyActivity, Docs } from '../types';
+import { getAnswers, getBody, weightAtBmi, type Body } from './body';
 
 /** Roughly the energy in a pound of body weight per week, spread over seven days. */
 const DAILY_KCAL_PER_WEEKLY_LB = 500;
@@ -115,4 +116,11 @@ export function planNutrition(answers: CoachDoc, body: Body): NutritionPlan | nu
     weeksToGoal,
     notes,
   };
+}
+
+/** The plan from what is saved, or null without answers, body stats or a safe target. */
+export function savedNutritionPlan(docs: Docs): NutritionPlan | null {
+  const answers = getAnswers(docs);
+  const body = getBody(getProfile(docs));
+  return answers && body ? planNutrition(answers, body) : null;
 }

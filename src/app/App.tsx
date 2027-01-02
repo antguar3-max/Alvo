@@ -9,6 +9,7 @@ import { FuelPage } from '@/features/fuel/FuelPage';
 import { HistoryPage } from '@/features/history/HistoryPage';
 import { SessionPage } from '@/features/history/SessionPage';
 import { HomePage } from '@/features/home/HomePage';
+import { MusclesPage } from '@/features/home/MusclesPage';
 import { MindPage } from '@/features/mind/MindPage';
 import { LevelPage } from '@/features/level/LevelPage';
 import { EditDayPage } from '@/features/planner/EditDayPage';
@@ -44,6 +45,7 @@ export const routes: RouteObject[] = [
           { path: '/history', element: <HistoryPage /> },
           { path: '/history/:id', element: <SessionPage /> },
           { path: '/streak', element: <StreakPage /> },
+          { path: '/muscles', element: <MusclesPage /> },
           { path: '/level', element: <LevelPage /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/records', element: <RecordsPage /> },
