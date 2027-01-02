@@ -24,5 +24,7 @@ export const paths = {
   signIn: '/sign-in',
   coach: '/coach',
   coachQuestions: '/coach/questions',
+  fuel: '/fuel',
+  scanFood: '/fuel/scan',
   soon: (slot: number) => `/soon/${slot}`,
 };
