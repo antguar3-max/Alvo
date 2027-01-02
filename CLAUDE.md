@@ -20,7 +20,7 @@ Run `npm run check` before committing. It runs formatting, lint, tests and the b
 1. Put the logic in `src/domain/` with tests.
 2. Make `src/features/<name>/` with a page and its CSS.
 3. Add its address to `paths.ts` and its route to `App.tsx`. Routes inside `TabLayout` show the bottom tabs.
-4. To give it a tab, replace a "Soon" entry in `TabBar.tsx`.
+4. The five bottom tabs are all used. Put new things inside a tab, or open them from the top bar.
 
 To add a built-in exercise, add a row to `catalog.ts`, and a tip to `tips.ts` if no pattern fits. The first matching tip wins.
 
@@ -35,6 +35,8 @@ All state is `docs`, an `{id: document}` map typed in `src/domain/types.ts`. Rea
 | `r-<date>`           | A logged rest day                                                                                            |
 | `f-<date>`           | Foods eaten that day, each with a meal, calories and macros                                                  |
 | `w-<date>`           | Water that day, in ounces, one number per drink                                                              |
+| `z-<date>`           | A night's sleep, filed under the morning: bed and wake times, how rested                                     |
+| `j-<date>`           | A journal entry: mood from 1 to 5 or null, and text                                                          |
 | `x-<timestamp>`      | A custom exercise                                                                                            |
 | `profile`            | Name, weight, height, goals, goal weight                                                                     |
 | `settings`           | Rest timer length per exercise, and the water goal                                                           |
@@ -76,12 +78,20 @@ The food tracker. Foods are typed in by hand, by meal: AG wants it manual for no
 
 - AG sets the water goal. The app doesn't suggest one, since there is no source for a number.
 
+## Mind
+
+Sleep and a journal, one of each a day, in `domain/mind.ts` and `features/mind/`.
+
+- Sleep is typed in by hand. Over 16 hours is treated as AM and PM mixed up.
+- The journal saves on every key. Mood and text are each optional.
+- Journal entries are private. Never log them, send them anywhere but AG's own account, or use real ones in tests.
+
 ## Levels and achievements
 
 `domain/level.ts` works out XP, levels and achievements from the logs. Nothing extra is saved, so past logs count and deleting a log takes its XP back.
 
-- A workout earns 100 XP once a day, and each meal tracked earns 20 once a day. A new way to earn goes in `tally`, an achievement in `RULES`.
-- Reward training and logging only. Never reward eating less, losing weight or skipping rest.
+- A workout earns 100 XP once a day. Each meal tracked, a night of sleep and a journal entry earn 20 once a day each. A new way to earn goes in `tally`, an achievement in `RULES`.
+- Reward training and logging only. Never reward a good mood, a long night, eating less, losing weight or skipping rest.
 - Log things that earn XP through `saveAndReward`, which shows the pop-up. Syncing and importing don't.
 
 ## Records and graphs
@@ -109,7 +119,7 @@ The food tracker. Foods are typed in by hand, by meal: AG wants it manual for no
 
 ## Not done yet
 
-- The last hammer tab will be **Mind**: a sleep tracker and a journal, in that order. Sleep is typed in by hand. XP for checking in, never for a good mood or a long night. Coach could use the real sleep numbers.
+- Ideas for Mind: Coach using the real sleep average, and comparing sleep with workouts.
 - A barcode scanner for food was built, then removed because AG doesn't want it yet. Commit `5393622` has it. Ask before bringing it back.
 - Ideas suggested, not chosen: beat-it alerts, weight suggestions, exercise swap, per-exercise notes, warm-up sets, finish summary, copy a day, favorites, helper muscles on the map.
 - The reset button on Profile (`ResetSection.tsx`) is for testing only. AG wants it removed when the app is finished.

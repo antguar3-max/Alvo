@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { useDocs } from '@/data/store';
 import { formatNumber } from '@/domain/format';
 import {
+  CHECK_IN_XP,
   getProgress,
   MEAL_XP,
   WORKOUT_XP,
@@ -17,6 +18,7 @@ const GROUPS: { group: AchievementGroup; icon: IconName }[] = [
   { group: 'Workouts', icon: 'dumbbell' },
   { group: 'Streak', icon: 'flame' },
   { group: 'Food', icon: 'utensils' },
+  { group: 'Mind', icon: 'moon' },
 ];
 
 function AchievementRow({ achievement, icon }: { achievement: Achievement; icon: IconName }) {
@@ -69,6 +71,14 @@ export function LevelPage() {
         <div className="pair">
           <span>Track a meal, each one once a day</span>
           <b>+{MEAL_XP}</b>
+        </div>
+        <div className="pair">
+          <span>Log your sleep, once a day</span>
+          <b>+{CHECK_IN_XP}</b>
+        </div>
+        <div className="pair">
+          <span>Pick a mood or journal, once a day</span>
+          <b>+{CHECK_IN_XP}</b>
         </div>
       </section>
       <div className="row row-spread achievements-title">

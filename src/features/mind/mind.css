@@ -1,0 +1,71 @@
+.mind-tabs {
+  margin-bottom: 16px;
+}
+
+.mind-tabs button {
+  min-height: 44px;
+}
+
+.rating {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.rating button {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rating button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--metal);
+  color: #fff;
+}
+
+.sleep-form {
+  margin-top: 14px;
+}
+
+.sleep-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* iPhones shrink empty time boxes without these. */
+.sleep-times input {
+  display: block;
+  height: 48px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.sleep-total {
+  margin: 8px 0 2px;
+  font: 600 52px/1.05 var(--font-display);
+}
+
+.sleep-average {
+  margin-top: 4px;
+}
+
+.mind-problem {
+  color: var(--hot);
+}
+
+.journal-past {
+  margin: 24px 0 12px;
+}
+
+.journal-preview {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}

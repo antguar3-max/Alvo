@@ -177,8 +177,28 @@ export interface WaterDoc {
   oz: number[];
 }
 
+/** 1 is worst, 5 is best. */
+export type Rating = 1 | 2 | 3 | 4 | 5;
+
+/** One night, filed under the date of the morning. */
+export interface SleepDoc {
+  k: 'sleep';
+  date: string;
+  /** Times as HH:MM on a 24 hour clock. */
+  bed: string;
+  wake: string;
+  rested: Rating;
+}
+
+export interface JournalDoc {
+  k: 'journal';
+  date: string;
+  mood: Rating | null;
+  text: string;
+}
+
 /**
- * Every saved document, by id: `plan-0`…`plan-6`, `s-<ms>`, `r-<date>`, `f-<date>`, `w-<date>`, `x-<ms>`, `profile`, `settings`,
+ * Every saved document, by id: `plan-0`…`plan-6`, `s-<ms>`, `r-<date>`, `f-<date>`, `w-<date>`, `z-<date>`, `j-<date>`, `x-<ms>`, `profile`, `settings`,
  * `coach`, `weigh-ins`.
  */
 export type Doc =
@@ -191,7 +211,9 @@ export type Doc =
   | CoachDoc
   | WeighInsDoc
   | FoodDayDoc
-  | WaterDoc;
+  | WaterDoc
+  | SleepDoc
+  | JournalDoc;
 export type Docs = Record<string, Doc>;
 
 export type Session = SessionDoc & { id: string };

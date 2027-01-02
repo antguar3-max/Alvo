@@ -9,6 +9,8 @@ import type { Docs, Meal } from './types';
 
 export const WORKOUT_XP = 100;
 export const MEAL_XP = 20;
+/** For logging a night or a journal entry. What was logged never matters. */
+export const CHECK_IN_XP = 20;
 
 /** Going from level 1 to 2 takes 200 XP, and each level after takes 50 more than the last. */
 const FIRST_STEP = 200;
@@ -44,6 +46,8 @@ interface Tally {
   /** Days with breakfast, lunch and dinner all tracked. */
   fullDays: number;
   bestStreak: number;
+  nights: number;
+  entries: number;
 }
 
 const MAIN_MEALS: Meal[] = ['breakfast', 'lunch', 'dinner'];
@@ -59,10 +63,12 @@ function tally(docs: Docs, now: Date): Tally {
     foodDays: days.length,
     fullDays: days.filter((meals) => MAIN_MEALS.every((meal) => meals.has(meal))).length,
     bestStreak: computeStreak(docs, now).best,
+    nights: Object.values(docs).filter((doc) => doc.k === 'sleep').length,
+    entries: Object.values(docs).filter((doc) => doc.k === 'journal').length,
   };
 }
 
-export type AchievementGroup = 'Workouts' | 'Streak' | 'Food';
+export type AchievementGroup = 'Workouts' | 'Streak' | 'Food' | 'Mind';
 
 interface AchievementRule {
   id: string;
@@ -171,6 +177,38 @@ const RULES: AchievementRule[] = [
     count: 'foodDays',
     goal: 30,
   },
+  {
+    id: 'sleep-1',
+    group: 'Mind',
+    name: 'Lights out',
+    task: 'Log a night of sleep',
+    count: 'nights',
+    goal: 1,
+  },
+  {
+    id: 'sleep-7',
+    group: 'Mind',
+    name: 'Sleep study',
+    task: 'Log 7 nights of sleep',
+    count: 'nights',
+    goal: 7,
+  },
+  {
+    id: 'journal-1',
+    group: 'Mind',
+    name: 'Dear diary',
+    task: 'Make a journal entry',
+    count: 'entries',
+    goal: 1,
+  },
+  {
+    id: 'journal-7',
+    group: 'Mind',
+    name: 'Clear head',
+    task: 'Make journal entries on 7 days',
+    count: 'entries',
+    goal: 7,
+  },
 ];
 
 export interface Achievement extends Omit<AchievementRule, 'count'> {
@@ -186,7 +224,10 @@ export interface Progress extends Level {
 
 export function getProgress(docs: Docs, now: Date): Progress {
   const counts = tally(docs, now);
-  const xp = counts.workoutDays * WORKOUT_XP + counts.meals * MEAL_XP;
+  const xp =
+    counts.workoutDays * WORKOUT_XP +
+    counts.meals * MEAL_XP +
+    (counts.nights + counts.entries) * CHECK_IN_XP;
   return {
     xp,
     ...levelFromXp(xp),

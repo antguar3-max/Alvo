@@ -1,0 +1,45 @@
+.bars {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  height: 190px;
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.bars > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.bars b {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bars i {
+  display: block;
+  min-height: 3px;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--metal);
+}
+
+.bars .empty b {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.bars .empty i {
+  background: var(--line);
+}
+
+.bars .current span {
+  font-weight: 600;
+  color: var(--ink);
+}

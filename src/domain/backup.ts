@@ -11,6 +11,8 @@ const isKind = (value: unknown) => ['w', 'b', 't', 'c'].includes(value as string
 const isNumberOrNull = (value: unknown) => value === null || Number.isFinite(value);
 
 const isDateKey = (value: unknown) => isText(value) && /^\d{4}-\d{2}-\d{2}$/.test(String(value));
+const isTime = (value: unknown) => isText(value) && /^([01]\d|2[0-3]):[0-5]\d$/.test(String(value));
+const isRating = (value: unknown) => [1, 2, 3, 4, 5].includes(value as number);
 const isSubsetOf = (value: unknown, allowed: readonly unknown[]) =>
   Array.isArray(value) && value.every((item) => allowed.includes(item));
 
@@ -111,6 +113,21 @@ export function isDoc(id: string, doc: unknown): boolean {
         id === `w-${doc.date}` &&
         Array.isArray(doc.oz) &&
         doc.oz.every(Number.isFinite)
+      );
+    case 'sleep':
+      return (
+        isDateKey(doc.date) &&
+        id === `z-${doc.date}` &&
+        isTime(doc.bed) &&
+        isTime(doc.wake) &&
+        isRating(doc.rested)
+      );
+    case 'journal':
+      return (
+        isDateKey(doc.date) &&
+        id === `j-${doc.date}` &&
+        (doc.mood === null || isRating(doc.mood)) &&
+        isText(doc.text)
       );
     default:
       return false;

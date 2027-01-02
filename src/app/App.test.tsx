@@ -63,7 +63,7 @@ it('plans a day, logs a workout and shows the results', async () => {
   // The pop-up says what it earned and leads to the Level page.
   await user.click(link(/^\+100 XP.*Day one$/));
   expect(screen.getByText('100 XP to level 2')).toBeTruthy();
-  expect(screen.getByText('1 of 12')).toBeTruthy();
+  expect(screen.getByText('1 of 16')).toBeTruthy();
   expect(screen.getAllByRole('img', { name: 'Unlocked' })).toHaveLength(1);
 });
 

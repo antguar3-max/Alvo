@@ -144,3 +144,41 @@ dialog .row {
   margin-top: 20px;
   justify-content: flex-end;
 }
+
+.wide {
+  width: 100%;
+}
+
+.day-picker span {
+  min-width: 78px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.day-picker .btn {
+  padding: 0 12px;
+}
+
+/* A row of tabs inside a page */
+.segments {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.segments button {
+  min-height: 54px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.segments button[aria-pressed='true'] {
+  background: var(--metal);
+  color: #fff;
+}

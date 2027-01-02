@@ -9,6 +9,7 @@ import { FuelPage } from '@/features/fuel/FuelPage';
 import { HistoryPage } from '@/features/history/HistoryPage';
 import { SessionPage } from '@/features/history/SessionPage';
 import { HomePage } from '@/features/home/HomePage';
+import { MindPage } from '@/features/mind/MindPage';
 import { LevelPage } from '@/features/level/LevelPage';
 import { EditDayPage } from '@/features/planner/EditDayPage';
 import { ExerciseListPage } from '@/features/planner/ExerciseListPage';
@@ -17,7 +18,6 @@ import { PickerLayout } from '@/features/planner/PickerLayout';
 import { ProfilePage } from '@/features/profile/ProfilePage';
 import { ExerciseRecordPage } from '@/features/records/ExerciseRecordPage';
 import { RecordsPage } from '@/features/records/RecordsPage';
-import { SoonPage } from '@/features/soon/SoonPage';
 import { StreakPage } from '@/features/streak/StreakPage';
 import { WeekPage } from '@/features/week/WeekPage';
 import { WorkoutPage } from '@/features/workout/WorkoutPage';
@@ -35,7 +35,7 @@ export const routes: RouteObject[] = [
           { path: '/week', element: <WeekPage /> },
           { path: '/coach', element: <CoachPage /> },
           { path: '/fuel', element: <FuelPage /> },
-          { path: '/soon/:slot', element: <SoonPage /> },
+          { path: '/mind', element: <MindPage /> },
         ],
       },
       {

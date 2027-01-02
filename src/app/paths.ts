@@ -11,6 +11,8 @@ export function parseDay(slug: string | null | undefined): DayIndex | undefined 
 export const parseMeal = (slug: string | null | undefined): Meal | undefined =>
   MEALS.find((meal) => meal === slug);
 
+export type MindTab = 'sleep' | 'journal';
+
 /** Every address in the app. Build links from here, not from strings. */
 export const paths = {
   home: '/',
@@ -34,5 +36,6 @@ export const paths = {
   /** Without an id, adds a new food. */
   food: (date: string, meal: Meal, id?: string) =>
     `/fuel/${date}/${meal}${id ? `/${encodeURIComponent(id)}` : ''}`,
-  soon: (slot: number) => `/soon/${slot}`,
+  mind: (tab?: MindTab, date?: string) =>
+    tab ? `/mind?tab=${tab}${date ? `&day=${date}` : ''}` : '/mind',
 };

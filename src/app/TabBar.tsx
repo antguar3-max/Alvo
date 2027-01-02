@@ -10,9 +10,9 @@ interface Tab {
   owns: string[];
 }
 
-/** The bottom tabs, left to right. The "Soon" slot is saved for a future feature. */
+/** The bottom tabs, left to right. */
 const TABS: Tab[] = [
-  { label: 'Soon', icon: 'hammer', to: paths.soon(1), owns: [paths.soon(1)] },
+  { label: 'Mind', icon: 'moon', to: paths.mind(), owns: [paths.mind()] },
   { label: 'Workout', icon: 'dumbbell', to: paths.week(), owns: [paths.week(), paths.history] },
   { label: 'Home', icon: 'home', to: paths.home, owns: [paths.home] },
   { label: 'Coach', icon: 'clipboard', to: paths.coach, owns: [paths.coach] },
