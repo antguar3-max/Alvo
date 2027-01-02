@@ -147,8 +147,29 @@ export interface WeighInsDoc {
   log: Record<string, number>;
 }
 
+export const MEALS = ['breakfast', 'lunch', 'dinner', 'snacks'] as const;
+export type Meal = (typeof MEALS)[number];
+
+export interface FoodEntry {
+  id: string;
+  meal: Meal;
+  name: string;
+  kcal: number;
+  /** Grams. */
+  protein: number;
+  carbs: number;
+  fat: number;
+}
+
+/** Everything eaten on one date. */
+export interface FoodDayDoc {
+  k: 'food';
+  date: string;
+  foods: FoodEntry[];
+}
+
 /**
- * Every saved document, by id: `plan-0`…`plan-6`, `s-<ms>`, `r-<date>`, `x-<ms>`, `profile`, `settings`,
+ * Every saved document, by id: `plan-0`…`plan-6`, `s-<ms>`, `r-<date>`, `f-<date>`, `x-<ms>`, `profile`, `settings`,
  * `coach`, `weigh-ins`.
  */
 export type Doc =
@@ -159,7 +180,8 @@ export type Doc =
   | ProfileDoc
   | SettingsDoc
   | CoachDoc
-  | WeighInsDoc;
+  | WeighInsDoc
+  | FoodDayDoc;
 export type Docs = Record<string, Doc>;
 
 export type Session = SessionDoc & { id: string };

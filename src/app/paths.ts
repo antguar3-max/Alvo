@@ -1,5 +1,5 @@
 import { DAY_NAMES } from '@/domain/dates';
-import type { DayIndex } from '@/domain/types';
+import { MEALS, type DayIndex, type Meal } from '@/domain/types';
 
 const daySlug = (day: DayIndex) => DAY_NAMES[day].toLowerCase();
 
@@ -7,6 +7,9 @@ export function parseDay(slug: string | null | undefined): DayIndex | undefined 
   const index = DAY_NAMES.findIndex((name) => name.toLowerCase() === slug);
   return index < 0 ? undefined : (index as DayIndex);
 }
+
+export const parseMeal = (slug: string | null | undefined): Meal | undefined =>
+  MEALS.find((meal) => meal === slug);
 
 /** Every address in the app. Build links from here, not from strings. */
 export const paths = {
@@ -24,5 +27,9 @@ export const paths = {
   signIn: '/sign-in',
   coach: '/coach',
   coachQuestions: '/coach/questions',
+  fuel: (date?: string, meal?: Meal) => (date && meal ? `/fuel?day=${date}&meal=${meal}` : '/fuel'),
+  /** Without an id, adds a new food. */
+  food: (date: string, meal: Meal, id?: string) =>
+    `/fuel/${date}/${meal}${id ? `/${encodeURIComponent(id)}` : ''}`,
   soon: (slot: number) => `/soon/${slot}`,
 };

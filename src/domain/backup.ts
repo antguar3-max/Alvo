@@ -1,4 +1,4 @@
-import { CATEGORIES, type Docs } from './types';
+import { CATEGORIES, MEALS, type Docs } from './types';
 
 type Fields = Record<string, unknown>;
 
@@ -90,6 +90,19 @@ export function isDoc(id: string, doc: unknown): boolean {
         id === 'weigh-ins' &&
         isObject(doc.log) &&
         Object.entries(doc.log).every(([date, lb]) => isDateKey(date) && Number.isFinite(lb))
+      );
+    case 'food':
+      return (
+        isDateKey(doc.date) &&
+        id === `f-${doc.date}` &&
+        isListOf(
+          doc.foods,
+          (f) =>
+            isText(f.id) &&
+            isText(f.name) &&
+            (MEALS as readonly unknown[]).includes(f.meal) &&
+            [f.kcal, f.protein, f.carbs, f.fat].every(Number.isFinite),
+        )
       );
     default:
       return false;

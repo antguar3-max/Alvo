@@ -10,13 +10,13 @@ interface Tab {
   owns: string[];
 }
 
-/** The bottom tabs, left to right. The "Soon" slots are saved for future features. */
+/** The bottom tabs, left to right. The "Soon" slot is saved for a future feature. */
 const TABS: Tab[] = [
   { label: 'Soon', icon: 'hammer', to: paths.soon(1), owns: [paths.soon(1)] },
   { label: 'Workout', icon: 'dumbbell', to: paths.week(), owns: [paths.week(), paths.history] },
   { label: 'Home', icon: 'home', to: paths.home, owns: [paths.home] },
   { label: 'Coach', icon: 'clipboard', to: paths.coach, owns: [paths.coach] },
-  { label: 'Soon', icon: 'hammer', to: paths.soon(2), owns: [paths.soon(2)] },
+  { label: 'Fuel', icon: 'utensils', to: paths.fuel(), owns: [paths.fuel()] },
 ];
 
 const isWithin = (pathname: string, path: string) =>

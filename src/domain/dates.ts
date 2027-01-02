@@ -25,6 +25,11 @@ export function fromDateKey(key: string): Date {
   return new Date(year, month - 1, day);
 }
 
+/** A real date written as YYYY-MM-DD, or undefined. */
+export function parseDateKey(text: string | null | undefined): string | undefined {
+  return text && toDateKey(fromDateKey(text)) === text ? text : undefined;
+}
+
 export function addDays(date: Date, days: number): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 }

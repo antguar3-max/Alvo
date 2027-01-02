@@ -33,6 +33,7 @@ All state is `docs`, an `{id: document}` map typed in `src/domain/types.ts`. Rea
 | `plan-0` to `plan-6` | A day's plan. **0 is Monday, 6 is Sunday**, though screens list Sunday first. `rest` marks a chosen rest day |
 | `s-<timestamp>`      | A workout. `end` is null while in progress. Sets are `{w, r}` plus `d` (ticked) until finished               |
 | `r-<date>`           | A logged rest day                                                                                            |
+| `f-<date>`           | Foods eaten that day, each with a meal, calories and macros                                                  |
 | `x-<timestamp>`      | A custom exercise                                                                                            |
 | `profile`            | Name, weight, height, goals, goal weight                                                                     |
 | `settings`           | Rest timer length per exercise                                                                               |
@@ -64,6 +65,14 @@ The device is saved first, and the account is a copy. The app must keep working 
 - Safety limits have tests, so keep them: no food numbers under 18 or after a yes to the health question, no cut below BMI 20, no deficit over 500 calories, and a calorie floor.
 - The scale corrects the formula: `weighIns.ts` compares the trend with the plan and offers small calorie changes.
 
+## Fuel
+
+The food tracker. Foods are typed in by hand, by meal: AG wants it manual for now. Food pages are `/fuel/<date>/<meal>/<id>`, without an id for a new one.
+
+- Name and all three macros are required. Blank calories are worked out from the macros.
+- Goals come from `planNutrition`. When that returns null, show totals without goals, so the Coach's safety limits hold here too.
+- A day is one document, so if two devices add food to the same day while offline, the later one wins.
+
 ## Rules AG has set
 
 - Dark look: matte black, metallic red accent, brushed steel buttons, very subtle background texture. No blue accent, no weight plate art, no diamond plate.
@@ -81,7 +90,7 @@ The device is saved first, and the account is a copy. The app must keep working 
 
 ## Not done yet
 
-- Two hammer tabs are placeholders. Progress (strength charts, PRs, body weight) is the suggested next one; AG has not confirmed it.
+- One hammer tab is a placeholder. Progress (strength charts, PRs, body weight) is the suggested next one; AG has not confirmed it.
 - A barcode scanner for food was built, then removed because AG doesn't want it yet. Commit `5393622` has it. Ask before bringing it back.
 - Ideas suggested, not chosen: beat-it alerts, weight suggestions, exercise swap, per-exercise notes, warm-up sets, finish summary, copy a day, favorites, helper muscles on the map.
 - The reset button on Profile (`ResetSection.tsx`) is for testing only. AG wants it removed when the app is finished.
