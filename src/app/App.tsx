@@ -4,8 +4,6 @@ import { ConfirmProvider } from '@/components/ConfirmProvider';
 import { SignInPage } from '@/features/account/SignInPage';
 import { CoachPage } from '@/features/coach/CoachPage';
 import { QuestionnairePage } from '@/features/coach/QuestionnairePage';
-import { FuelPage } from '@/features/fuel/FuelPage';
-import { ScanPage } from '@/features/fuel/ScanPage';
 import { HistoryPage } from '@/features/history/HistoryPage';
 import { SessionPage } from '@/features/history/SessionPage';
 import { HomePage } from '@/features/home/HomePage';
@@ -31,7 +29,6 @@ export const routes: RouteObject[] = [
           { path: '/', element: <HomePage /> },
           { path: '/week', element: <WeekPage /> },
           { path: '/coach', element: <CoachPage /> },
-          { path: '/fuel', element: <FuelPage /> },
           { path: '/soon/:slot', element: <SoonPage /> },
         ],
       },
@@ -54,7 +51,6 @@ export const routes: RouteObject[] = [
           { path: 'new', element: <NewExercisePage /> },
         ],
       },
-      { path: '/fuel/scan', element: <ScanPage /> },
       { path: '/sign-in', element: <SignInPage /> },
       { path: '/coach/questions', element: <QuestionnairePage /> },
       { path: '/workout/:id/:step', element: <WorkoutPage /> },

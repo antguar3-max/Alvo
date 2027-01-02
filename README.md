@@ -23,8 +23,6 @@ Every push to `main` runs the checks and publishes to GitHub Pages at https://an
 
 Data is saved in the browser. Signing in also keeps a copy in Firebase and syncs it between devices. `firestore.rules` limits each account to its own data: paste it into **Firestore → Rules** in the Firebase console. **Profile → Backup** exports a copy to a file.
 
-Scanning a food sends its barcode, and nothing else you've entered, to [Open Food Facts](https://world.openfoodfacts.org).
-
 This repository is public, so don't commit backups. `.gitignore` covers the usual file names.
 
 ## Working on it

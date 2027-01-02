@@ -64,16 +64,6 @@ The device is saved first, and the account is a copy. The app must keep working 
 - Safety limits have tests, so keep them: no food numbers under 18 or after a yes to the health question, no cut below BMI 20, no deficit over 500 calories, and a calorie floor.
 - The scale corrects the formula: `weighIns.ts` compares the trend with the plan and offers small calorie changes.
 
-## Fuel
-
-The food tab. So far it only scans a barcode and shows the nutrition facts. Nothing is saved.
-
-- `domain/barcode.ts` checks barcodes, `domain/food.ts` reads the reply, `data/foodLookup.ts` asks Open Food Facts. Only the barcode is sent.
-- Volunteers fill that database in, so any field can be missing or wrong. Keep the credit link, which its license asks for.
-- `features/fuel/reader.ts` is our own copy of a barcode reader, since iPhones have no dependable one for web apps. It loads only when scanning.
-- Installed iPhone apps may get a black camera, so keep the photo and typing options.
-- Planned next: a food log with portions and daily totals against the Coach targets, then food search (USDA, needs a free key), saved meals and water.
-
 ## Rules AG has set
 
 - Dark look: matte black, metallic red accent, brushed steel buttons, very subtle background texture. No blue accent, no weight plate art, no diamond plate.
@@ -91,7 +81,8 @@ The food tab. So far it only scans a barcode and shows the nutrition facts. Noth
 
 ## Not done yet
 
-- One hammer tab is a placeholder. Progress (strength charts, PRs, body weight) is the suggested next one; AG has not confirmed it.
+- Two hammer tabs are placeholders. Progress (strength charts, PRs, body weight) is the suggested next one; AG has not confirmed it.
+- A barcode scanner for food was built, then removed because AG doesn't want it yet. Commit `5393622` has it. Ask before bringing it back.
 - Ideas suggested, not chosen: beat-it alerts, weight suggestions, exercise swap, per-exercise notes, warm-up sets, finish summary, copy a day, favorites, helper muscles on the map.
 - The reset button on Profile (`ResetSection.tsx`) is for testing only. AG wants it removed when the app is finished.
 - Not tested on a real phone.
