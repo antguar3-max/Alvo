@@ -106,6 +106,8 @@ export interface SettingsDoc {
   k: 'settings';
   /** Rest timer seconds by exercise id. */
   rest?: Record<string, number>;
+  /** Water goal in ounces a day. */
+  water?: number;
 }
 
 export type CoachGoal = 'lose' | 'build' | 'recomp' | 'strength' | 'health';
@@ -168,8 +170,15 @@ export interface FoodDayDoc {
   foods: FoodEntry[];
 }
 
+/** Water drunk on one date: ounces, one number for each drink. */
+export interface WaterDoc {
+  k: 'water';
+  date: string;
+  oz: number[];
+}
+
 /**
- * Every saved document, by id: `plan-0`…`plan-6`, `s-<ms>`, `r-<date>`, `f-<date>`, `x-<ms>`, `profile`, `settings`,
+ * Every saved document, by id: `plan-0`…`plan-6`, `s-<ms>`, `r-<date>`, `f-<date>`, `w-<date>`, `x-<ms>`, `profile`, `settings`,
  * `coach`, `weigh-ins`.
  */
 export type Doc =
@@ -181,7 +190,8 @@ export type Doc =
   | SettingsDoc
   | CoachDoc
   | WeighInsDoc
-  | FoodDayDoc;
+  | FoodDayDoc
+  | WaterDoc;
 export type Docs = Record<string, Doc>;
 
 export type Session = SessionDoc & { id: string };

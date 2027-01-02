@@ -34,9 +34,10 @@ All state is `docs`, an `{id: document}` map typed in `src/domain/types.ts`. Rea
 | `s-<timestamp>`      | A workout. `end` is null while in progress. Sets are `{w, r}` plus `d` (ticked) until finished               |
 | `r-<date>`           | A logged rest day                                                                                            |
 | `f-<date>`           | Foods eaten that day, each with a meal, calories and macros                                                  |
+| `w-<date>`           | Water that day, in ounces, one number per drink                                                              |
 | `x-<timestamp>`      | A custom exercise                                                                                            |
 | `profile`            | Name, weight, height, goals, goal weight                                                                     |
-| `settings`           | Rest timer length per exercise                                                                               |
+| `settings`           | Rest timer length per exercise, and the water goal                                                           |
 | `coach`              | Coach questionnaire answers and the calorie correction                                                       |
 | `weigh-ins`          | Body weight by date                                                                                          |
 
@@ -73,6 +74,8 @@ The food tracker. Foods are typed in by hand, by meal: AG wants it manual for no
 - Goals come from `planNutrition`. When that returns null, show totals without goals, so the Coach's safety limits hold here too.
 - A day is one document, so if two devices add food to the same day while offline, the later one wins.
 
+- AG sets the water goal. The app doesn't suggest one, since there is no source for a number.
+
 ## Levels and achievements
 
 `domain/level.ts` works out XP, levels and achievements from the logs. Nothing extra is saved, so past logs count and deleting a log takes its XP back.
@@ -98,7 +101,8 @@ The food tracker. Foods are typed in by hand, by meal: AG wants it manual for no
 
 ## Not done yet
 
-- One hammer tab is a placeholder. Progress (strength charts, PRs, body weight) is the suggested next one; AG has not confirmed it.
+- The last hammer tab will be **Mind**: a sleep tracker and a journal, in that order. Sleep is typed in by hand. XP for checking in, never for a good mood or a long night. Coach could use the real sleep numbers.
+- Strength charts and a PR section go on Profile. AG asked for graphs.
 - A barcode scanner for food was built, then removed because AG doesn't want it yet. Commit `5393622` has it. Ask before bringing it back.
 - Ideas suggested, not chosen: beat-it alerts, weight suggestions, exercise swap, per-exercise notes, warm-up sets, finish summary, copy a day, favorites, helper muscles on the map.
 - The reset button on Profile (`ResetSection.tsx`) is for testing only. AG wants it removed when the app is finished.

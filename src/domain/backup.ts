@@ -66,6 +66,7 @@ export function isDoc(id: string, doc: unknown): boolean {
     case 'settings':
       return (
         id === 'settings' &&
+        (doc.water === undefined || Number.isFinite(doc.water)) &&
         (doc.rest === undefined ||
           (isObject(doc.rest) && Object.values(doc.rest).every(Number.isFinite)))
       );
@@ -103,6 +104,13 @@ export function isDoc(id: string, doc: unknown): boolean {
             (MEALS as readonly unknown[]).includes(f.meal) &&
             [f.kcal, f.protein, f.carbs, f.fat].every(Number.isFinite),
         )
+      );
+    case 'water':
+      return (
+        isDateKey(doc.date) &&
+        id === `w-${doc.date}` &&
+        Array.isArray(doc.oz) &&
+        doc.oz.every(Number.isFinite)
       );
     default:
       return false;

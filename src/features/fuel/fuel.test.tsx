@@ -116,3 +116,17 @@ it('shows Coach goals, and leaves them out when a doctor should set them', async
   expect(await screen.findByText('calories')).toBeTruthy();
   expect(screen.queryByText(/Goal|left|Set up Coach/)).toBeNull();
 });
+
+it('adds water, takes back the last drink and keeps a goal', async () => {
+  const user = open();
+  await user.click(link('Fuel'));
+  await user.click(button('Add 16 oz of water'));
+  await user.click(button('Add 24 oz of water'));
+  await user.click(button('Undo'));
+  await user.click(button('Set a daily goal'));
+  await user.keyboard('100{Enter}');
+  expect(screen.getByText('of 100 oz').textContent).toBe('16 of 100 oz');
+  await user.click(button('Previous day'));
+  expect(screen.getByText('of 100 oz').textContent).toBe('0 of 100 oz');
+  expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull();
+});

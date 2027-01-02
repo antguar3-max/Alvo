@@ -10,6 +10,7 @@ import { formatNumber } from '@/domain/format';
 import { MEALS, type Meal } from '@/domain/types';
 import { DayTotals } from './DayTotals';
 import './fuel.css';
+import { WaterCard } from './WaterCard';
 
 function dayTitle(date: string, today: Date) {
   if (date === toDateKey(today)) return 'Today';
@@ -54,6 +55,7 @@ export function FuelPage() {
         </div>
       </header>
       <DayTotals foods={foods} />
+      <WaterCard date={date} />
       <div className="meal-tabs" role="group" aria-label="Meals">
         {MEALS.map((m) => (
           <button key={m} type="button" aria-pressed={m === meal} onClick={() => show(date, m)}>

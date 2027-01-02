@@ -121,3 +121,38 @@
 .link {
   text-decoration: underline;
 }
+
+.water-total {
+  color: var(--muted);
+}
+
+.water-total b {
+  font: 600 24px/1 var(--font-display);
+  color: var(--ink);
+}
+
+.water .day-progress {
+  margin-top: 12px;
+}
+
+.water .day-progress i {
+  background: var(--steel);
+}
+
+.water-pours {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.water-actions {
+  margin: 4px -10px -10px;
+}
+
+.water-goal {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}

@@ -14,7 +14,7 @@ export interface RemoteDoc {
  * Raise this when the app learns a new kind of document. An older version skips what it can't
  * read, so after updating, a device downloads everything once to pick up what it skipped.
  */
-export const FORMAT = 3;
+export const FORMAT = 4;
 
 /** What this device remembers about its account. */
 export interface SyncMeta {
