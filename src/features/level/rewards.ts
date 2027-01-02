@@ -1,7 +1,13 @@
 import { useSyncExternalStore } from 'react';
 import { store } from '@/data/store';
-import { getProgress, rewardBetween, type Reward } from '@/domain/level';
+import { getProgress, rewardBetween, type Reward as Earned } from '@/domain/level';
+import { newRecords } from '@/domain/records';
 import type { Doc } from '@/domain/types';
+
+export interface Reward extends Earned {
+  /** Exercises with a new personal record. */
+  records: string[];
+}
 
 const SHOW_MS = 5000;
 
@@ -28,13 +34,17 @@ export const useReward = () =>
   );
 
 /**
- * Saves something that can earn XP, and shows what it earned. Called where things are logged,
+ * Saves something that can earn XP or a record, and shows what it earned. Called where things are logged,
  * so syncing or importing a backup doesn't set it off.
  */
 export function saveAndReward(changes: Record<string, Doc | null>) {
   const now = new Date();
-  const before = getProgress(store.getState().docs, now);
+  const old = store.getState().docs;
   store.putAll(changes);
-  const earned = rewardBetween(before, getProgress(store.getState().docs, now));
-  if (earned) show(earned);
+  const { docs } = store.getState();
+  const earned = rewardBetween(getProgress(old, now), getProgress(docs, now));
+  const records = newRecords(old, docs);
+  if (earned || records.length) {
+    show({ ...(earned ?? { xp: 0, level: null, unlocked: [] }), records });
+  }
 }

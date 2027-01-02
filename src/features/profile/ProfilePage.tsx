@@ -6,6 +6,7 @@ import { store, useDocs } from '@/data/store';
 import { getProfile, GOALS, initials } from '@/domain/profile';
 import type { ProfileDoc } from '@/domain/types';
 import { AccountSection } from '@/features/account/AccountSection';
+import { StrengthSection } from '@/features/records/StrengthSection';
 import { AllTimeStats } from './AllTimeStats';
 import { BackupSection } from './BackupSection';
 import './profile.css';
@@ -58,6 +59,8 @@ export function ProfilePage() {
           <h1>{profile.name || 'Profile'}</h1>
         </div>
       </header>
+
+      <StrengthSection />
 
       <section className="card stack">
         <h2>About you</h2>

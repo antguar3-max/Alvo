@@ -84,6 +84,14 @@ The food tracker. Foods are typed in by hand, by meal: AG wants it manual for no
 - Reward training and logging only. Never reward eating less, losing weight or skipping rest.
 - Log things that earn XP through `saveAndReward`, which shows the pop-up. Syncing and importing don't.
 
+## Records and graphs
+
+`domain/records.ts` finds the best set for each exercise from the logs. They show on Profile, with a graph for each exercise at `/records/<exercise>`.
+
+- A PR is more weight, or more reps at the same weight. Less help wins on assisted machines. A first try is listed but never announced.
+- Weighted exercises graph an estimated one-rep max, so extra reps show up too. Body weight comes from the Coach weigh-ins.
+- Use `components/LineChart.tsx` for any line over time. Its color is `--chart`.
+
 ## Rules AG has set
 
 - Dark look: matte black, metallic red accent, brushed steel buttons, very subtle background texture. No blue accent, no weight plate art, no diamond plate.
@@ -102,7 +110,6 @@ The food tracker. Foods are typed in by hand, by meal: AG wants it manual for no
 ## Not done yet
 
 - The last hammer tab will be **Mind**: a sleep tracker and a journal, in that order. Sleep is typed in by hand. XP for checking in, never for a good mood or a long night. Coach could use the real sleep numbers.
-- Strength charts and a PR section go on Profile. AG asked for graphs.
 - A barcode scanner for food was built, then removed because AG doesn't want it yet. Commit `5393622` has it. Ask before bringing it back.
 - Ideas suggested, not chosen: beat-it alerts, weight suggestions, exercise swap, per-exercise notes, warm-up sets, finish summary, copy a day, favorites, helper muscles on the map.
 - The reset button on Profile (`ResetSection.tsx`) is for testing only. AG wants it removed when the app is finished.

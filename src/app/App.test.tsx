@@ -147,3 +147,25 @@ it('turns a rest day back into a workout day when an exercise is added', async (
   await user.click(button(/^Pec Deck/));
   expect(store.getState().docs['plan-0']).not.toHaveProperty('rest');
 });
+
+it('announces a new PR, and shows its history and graph from Profile', async () => {
+  const old = session('2027-01-04', 0, [{ w: 100, r: 8 }]);
+  const running = {
+    ...session('2027-01-11', 0, [{ w: 105, r: 8, d: true }]),
+    end: null,
+  };
+  const { user } = open('/workout/s-2/1', { 's-1': old, 's-2': running });
+  await user.click(button('Finish workout'));
+  expect(await screen.findByText('New PR: pec-deck')).toBeTruthy();
+
+  await user.click(link('Home'));
+  await user.click(link('Profile'));
+  await user.click(link(/^pec-deck.*105 × 8$/));
+  expect(screen.getByText('Personal record')).toBeTruthy();
+  const chart = screen.getByRole('img', {
+    name: /^Estimated one-rep max, 2 points, latest 133 lb/,
+  });
+  chart.focus();
+  await user.keyboard('{ArrowLeft}');
+  expect(screen.getByText('Jan 4: 126.7 lb')).toBeTruthy();
+});

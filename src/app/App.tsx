@@ -15,6 +15,8 @@ import { ExerciseListPage } from '@/features/planner/ExerciseListPage';
 import { NewExercisePage } from '@/features/planner/NewExercisePage';
 import { PickerLayout } from '@/features/planner/PickerLayout';
 import { ProfilePage } from '@/features/profile/ProfilePage';
+import { ExerciseRecordPage } from '@/features/records/ExerciseRecordPage';
+import { RecordsPage } from '@/features/records/RecordsPage';
 import { SoonPage } from '@/features/soon/SoonPage';
 import { StreakPage } from '@/features/streak/StreakPage';
 import { WeekPage } from '@/features/week/WeekPage';
@@ -44,6 +46,8 @@ export const routes: RouteObject[] = [
           { path: '/streak', element: <StreakPage /> },
           { path: '/level', element: <LevelPage /> },
           { path: '/profile', element: <ProfilePage /> },
+          { path: '/records', element: <RecordsPage /> },
+          { path: '/records/:id', element: <ExerciseRecordPage /> },
         ],
       },
       // Full-screen tasks: no tabs, so a stray thumb can't leave them.

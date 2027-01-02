@@ -25,6 +25,8 @@ export const paths = {
   streak: '/streak',
   level: '/level',
   profile: '/profile',
+  records: '/records',
+  record: (exerciseId: string) => `/records/${encodeURIComponent(exerciseId)}`,
   signIn: '/sign-in',
   coach: '/coach',
   coachQuestions: '/coach/questions',
